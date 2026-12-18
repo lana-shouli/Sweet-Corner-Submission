@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane prefHeight="702.0" prefWidth="1162.0" styleClass="customer-root" stylesheets="@cashiercustomer.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sweetcorner.controllers.CashierCustomerController">
+  <children>
+    <VBox alignment="TOP_CENTER" prefWidth="230.0" spacing="8.0" styleClass="sidebar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+      <children>
+        <ImageView fitHeight="98.0" fitWidth="192.0" preserveRatio="true"><image><Image url="@/images/logofinal.png" /></image></ImageView>
+        <Button fx:id="dashboardNavigationButton" maxWidth="Infinity" prefHeight="54.0" prefWidth="192.0" styleClass="side-button" text="Dashboard"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        <Button fx:id="sidebarNewOrderButton" maxWidth="Infinity" prefHeight="45.0" prefWidth="192.0" styleClass="side-button" text="New Order"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm4 5v3h3v2h-3v3h-2v-3H8v-2h3v-3h2z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        <Button fx:id="ordersNavigationButton" maxWidth="Infinity" styleClass="side-button" text="Orders"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M7 3h10v2h3v18H4V5h3V3zm1 2v2h8V5H8zm1 5v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        <Button fx:id="customersNavigationButton" maxWidth="Infinity" prefHeight="41.0" prefWidth="192.0" style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold;" styleClass="side-button active" text="Customers"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm14.5-6a6.5 6.5 0 0 1 5.5 6v1h-4v-1a8.8 8.8 0 0 0-2.2-5.8l.7-.2z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        <Button fx:id="profileNavigationButton" maxWidth="Infinity" styleClass="side-button" text="Profile"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0v1h-17v-1z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        <Region VBox.vgrow="ALWAYS" />
+        <Region maxHeight="1.0" maxWidth="Infinity" minHeight="1.0" prefHeight="1.0" styleClass="sidebar-divider"><VBox.margin><Insets bottom="2.0" top="8.0" /></VBox.margin></Region>
+        <Button fx:id="logoutNavigationButton" maxWidth="Infinity" styleClass="side-button" text="Logout"><graphic><StackPane prefHeight="26.0" prefWidth="26.0"><children><SVGPath content="M4 3h9a2 2 0 0 1 2 2v3h-2V5H5v14h8v-3h2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 5 6 4-6 4v-3h-7v-2h7V8z" fill="WHITE" /></children></StackPane></graphic><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+      </children>
+    </VBox>
+    <VBox layoutX="230.0" spacing="16.0" styleClass="main-area" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="230.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <padding><Insets bottom="18.0" left="24.0" right="24.0" top="22.0" /></padding>
+      <children>
+        <HBox alignment="CENTER_LEFT" prefHeight="58.0" spacing="14.0">
+          <children>
+            <SVGPath content="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm14.5-6a6.5 6.5 0 0 1 5.5 6v1h-4v-1a8.8 8.8 0 0 0-2.2-5.8l.7-.2z" fill="#7D173B" scaleX="1.8" scaleY="1.8" />
+            <Label styleClass="page-title" text="Customers" />
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="search-box"><children><Label styleClass="search-icon" text="⌕" /><TextField fx:id="searchField" promptText="Search by name or phone..." styleClass="customer-search" /></children></HBox>
+          </children>
+        </HBox>
+        <HBox prefHeight="112.0" spacing="16.0">
+          <children>
+            <VBox alignment="CENTER_LEFT" spacing="8.0" styleClass="stat-card" HBox.hgrow="ALWAYS"><padding><Insets bottom="14.0" left="24.0" right="18.0" top="14.0" /></padding><children><HBox alignment="CENTER_LEFT" spacing="18.0"><children><SVGPath content="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a7 7 0 0 1 14 0v1H2v-1zm14-6a6.5 6.5 0 0 1 5.5 6v1h-4v-1a8.8 8.8 0 0 0-2.2-5.8l.7-.2z" fill="#7D173B" scaleX="1.7" scaleY="1.7" /><VBox spacing="2.0"><children><Label fx:id="totalCustomersLabel" styleClass="stat-value" text="0" /><Label styleClass="stat-caption" text="Total Customers" /></children></VBox></children></HBox></children></VBox>
+            <VBox alignment="CENTER_LEFT" spacing="8.0" styleClass="stat-card" HBox.hgrow="ALWAYS"><padding><Insets bottom="14.0" left="24.0" right="18.0" top="14.0" /></padding><children><HBox alignment="CENTER_LEFT" spacing="18.0"><children><SVGPath content="M7 3h10v2h3v18H4V5h3V3zm1 2v2h8V5H8zm1 5v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4z" fill="#7D173B" scaleX="1.5" scaleY="1.5" /><VBox spacing="2.0"><children><Label fx:id="completedOrdersLabel" styleClass="stat-value" text="0" /><Label styleClass="stat-caption" text="Completed Orders" /></children></VBox></children></HBox></children></VBox>
+            <VBox alignment="CENTER_LEFT" spacing="8.0" styleClass="stat-card" HBox.hgrow="ALWAYS"><padding><Insets bottom="14.0" left="24.0" right="18.0" top="14.0" /></padding><children><HBox alignment="CENTER_LEFT" spacing="18.0"><children><SVGPath content="M12 2l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 16.3l-5.6 2.9 1.1-6.2L3 8.6l6.2-.9L12 2z" fill="#7D173B" scaleX="1.5" scaleY="1.5" /><VBox spacing="2.0"><children><Label fx:id="eligibleCustomersLabel" styleClass="stat-value" text="0" /><Label styleClass="stat-caption" text="Eligible for Discount" /></children></VBox></children></HBox></children></VBox>
+          </children>
+        </HBox>
+        <VBox spacing="10.0" styleClass="customers-panel" VBox.vgrow="ALWAYS">
+          <padding><Insets bottom="12.0" left="12.0" right="12.0" top="12.0" /></padding>
+          <children>
+            <TableView fx:id="customersTable" styleClass="customers-table" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="customerIdColumn" prefWidth="105.0" text="Customer ID" />
+                <TableColumn fx:id="customerNameColumn" prefWidth="170.0" text="Customer Name" />
+                <TableColumn fx:id="phoneColumn" prefWidth="170.0" text="Phone Number" />
+                <TableColumn fx:id="ordersColumn" prefWidth="90.0" text="Orders" />
+                <TableColumn fx:id="totalColumn" prefWidth="135.0" text="Total (NIS)" />
+                <TableColumn fx:id="discountColumn" prefWidth="155.0" text="Discount" />
+                <TableColumn fx:id="actionColumn" prefWidth="75.0" sortable="false" text="" />
+              </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" spacing="7.0" styleClass="pagination-bar">
+              <children>
+                <Button fx:id="previousPageButton" styleClass="page-arrow" text="‹"><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+                <HBox fx:id="pageButtonsBox" alignment="CENTER" spacing="7.0" />
+                <Button fx:id="nextPageButton" styleClass="page-arrow" text="›"><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+              </children>
+            </HBox>
+          </children>
+        </VBox>
+      </children>
+    </VBox>
+  </children>
+</AnchorPane>

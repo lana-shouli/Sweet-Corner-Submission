@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="702.0" prefWidth="1162.0"
+            style="-fx-background-color: #FAF8F9;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@neworderpage.css"
+            fx:controller="com.sweetcorner.controllers.NewOrderController"
+            fx:id="newOrderRoot">
+
+   <children>
+
+      <!-- CASHIER SIDEBAR -->
+      <VBox alignment="TOP_CENTER"
+            prefWidth="230.0"
+            spacing="8.0"
+            style="-fx-background-color: #D2A7A8;"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0">
+
+         <padding>
+            <Insets top="20.0" left="20.0" right="20.0" bottom="20.0"/>
+         </padding>
+
+         <children>
+
+            <!-- LOGO -->
+            <ImageView fitHeight="98.0"
+                       fitWidth="192.0"
+                       preserveRatio="true">
+               <image>
+                  <Image url="@/images/logofinal.png"/>
+               </image>
+            </ImageView>
+
+            <!-- DASHBOARD -->
+            <Button fx:id="dashboardNavigationButton" text="Dashboard"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+            <!-- NEW ORDER -->
+            <Button fx:id="sidebarNewOrderButton" text="New Order"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: #C45A87; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm4 5v3h3v2h-3v3h-2v-3H8v-2h3v-3h2z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+            <!-- ORDERS -->
+            <Button fx:id="ordersNavigationButton"
+                    text="Orders"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M7 3h10v2h3v18H4V5h3V3zm1 2v2h8V5H8zm1 5v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+            <!-- CUSTOMERS -->
+            <Button fx:id="customersNavigationButton" text="Customers"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm14.5-6a6.5 6.5 0 0 1 5.5 6v1h-4v-1a8.8 8.8 0 0 0-2.2-5.8l.7-.2z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+            <!-- PROFILE: RIGHT UNDER CUSTOMERS -->
+            <Button fx:id="profileNavigationButton" text="Profile"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0v1h-17v-1z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+            <!-- FLEXIBLE SPACE -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- SOFT DIVIDER BEFORE LOGOUT -->
+            <Region prefHeight="1.0" minHeight="1.0" maxHeight="1.0"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: rgba(255,255,255,0.78); -fx-background-radius: 1;">
+               <VBox.margin>
+                  <Insets top="8.0" bottom="2.0"/>
+               </VBox.margin>
+            </Region>
+
+            <!-- LOGOUT -->
+            <Button fx:id="logoutNavigationButton" text="Logout"
+                    maxWidth="Infinity"
+                    prefHeight="42.0"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic>
+                  <StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER">
+                     <children><SVGPath content="M4 3h9a2 2 0 0 1 2 2v3h-2V5H5v14h8v-3h2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 5 6 4-6 4v-3h-7v-2h7V8z" fill="#FFFFFF"/></children>
+                  </StackPane>
+               </graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+
+         </children>
+      </VBox>
+
+
+      <!-- MAIN AREA -->
+      <VBox layoutX="230.0"
+            spacing="14.0"
+            style="-fx-background-color: #FFFCFC;"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="230.0"
+            AnchorPane.rightAnchor="0.0">
+
+         <padding>
+            <Insets top="18.0" right="28.0" bottom="18.0" left="24.0"/>
+         </padding>
+
+         <children>
+
+            <!-- PAGE TITLE -->
+            <HBox alignment="CENTER_LEFT" prefHeight="58.0" spacing="12.0" style="-fx-background-color: #FCEAEC; -fx-background-radius: 10; -fx-padding: 3 14 3 14;">
+               <children>
+
+                  <ImageView fitWidth="52.0" fitHeight="52.0" preserveRatio="true">
+                     <image>
+                        <Image url="@/images/neworderpic/mainicon.png"/>
+                     </image>
+                  </ImageView>
+
+                  <Label text="New Order" style="-fx-text-fill: #7D173B;">
+                     <font>
+                        <Font name="System Bold" size="23.0"/>
+                     </font>
+                  </Label>
+
+               </children>
+            </HBox>
+
+
+            <!-- MAIN TWO COLUMNS -->
+            <HBox spacing="22.0" VBox.vgrow="ALWAYS">
+
+               <children>
+
+                  <!-- LEFT COLUMN -->
+                  <VBox spacing="12.0" HBox.hgrow="ALWAYS" prefWidth="520.0">
+
+                     <children>
+
+                        <!-- CUSTOMER INFORMATION -->
+                        <VBox spacing="10.0" prefHeight="156.0"
+                              style="-fx-background-color: #FFF7FA; -fx-background-radius: 13; -fx-border-color: #F0E1E7; -fx-border-radius: 13;">
+
+                           <padding>
+                              <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                           </padding>
+
+                           <children>
+
+                              <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                 <children>
+
+                                    <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@/images/neworderpic/1.png"/>
+                                       </image>
+                                    </ImageView>
+
+                                    <Label text="Customer Information"
+                                           style="-fx-text-fill: #7D173B;">
+                                       <font>
+                                          <Font name="System Bold" size="16.0"/>
+                                       </font>
+                                    </Label>
+
+                                 </children>
+                              </HBox>
+
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+
+                                    <TextField fx:id="customerSearchField"
+                                               promptText="Search customer name"
+                                               HBox.hgrow="ALWAYS"
+                                               prefHeight="34.0"
+                                               style="-fx-background-color: white; -fx-background-radius: 9; -fx-border-color: #EADDE2; -fx-border-radius: 9;"/>
+
+                                    <Button fx:id="newCustomerButton"
+                                            text="+ New Customer"
+                                            prefHeight="34.0"
+                                            style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;">
+                                       <cursor><Cursor fx:constant="HAND"/></cursor>
+                                    </Button>
+
+                                 </children>
+                              </HBox>
+
+                              <GridPane hgap="12.0" alignment="CENTER">
+                                 <children>
+
+                                    <Label text="Customer Name"
+                                           style="-fx-text-fill: #5B4A50;"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="0"/>
+
+                                    <Label text="Previous Orders"
+                                           style="-fx-text-fill: #5B4A50;"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="0"/>
+
+                                    <Label text="Discount Offers"
+                                           style="-fx-text-fill: #5B4A50;"
+                                           GridPane.columnIndex="2"
+                                           GridPane.rowIndex="0"/>
+
+                                    <Label fx:id="selectedCustomerPhoneLabel"
+                                           text="Phone: Customer phone number"
+                                           style="-fx-font-size: 11px; -fx-text-fill: #7C6B71;"
+                                           GridPane.columnIndex="0"
+                                           GridPane.rowIndex="1"/>
+
+                                    <Label fx:id="previousOrdersLabel"
+                                           text="0"
+                                           style="-fx-font-size: 11px; -fx-text-fill: #7C6B71;"
+                                           GridPane.columnIndex="1"
+                                           GridPane.rowIndex="1"/>
+
+                                    <Label fx:id="discountEligibilityLabel"
+                                           text="10%: every order &gt;500; 20%: once after 5"
+                                           wrapText="true"
+                                           style="-fx-font-size: 11px; -fx-text-fill: #7C6B71;"
+                                           GridPane.columnIndex="2"
+                                           GridPane.rowIndex="1"/>
+
+                                 </children>
+
+                                 <columnConstraints>
+                                    <javafx.scene.layout.ColumnConstraints percentWidth="40.0"/>
+                                    <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                                    <javafx.scene.layout.ColumnConstraints percentWidth="35.0"/>
+                                 </columnConstraints>
+                              </GridPane>
+
+                           </children>
+                        </VBox>
+
+
+                        <!-- SELECT PRODUCTS -->
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #FFF7FA; -fx-background-radius: 13; -fx-border-color: #F0E1E7; -fx-border-radius: 13;">
+
+                           <padding>
+                              <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                           </padding>
+
+                           <children>
+
+                              <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                 <children>
+
+                                    <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@/images/neworderpic/2.png"/>
+                                       </image>
+                                    </ImageView>
+
+                                    <Label text="Select Products"
+                                           style="-fx-text-fill: #7D173B;">
+                                       <font>
+                                          <Font name="System Bold" size="16.0"/>
+                                       </font>
+                                    </Label>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <TextField fx:id="productSearchField"
+                                               promptText="Search products"
+                                               prefWidth="235.0"
+                                               prefHeight="32.0"
+                                               style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #EADDE2; -fx-border-radius: 8;"/>
+
+                                 </children>
+                              </HBox>
+
+                              <ScrollPane fitToWidth="true"
+                                          fitToHeight="true"
+                                          VBox.vgrow="ALWAYS"
+                                          hbarPolicy="NEVER"
+                                          style="-fx-background-color: transparent; -fx-background: transparent;">
+
+                                 <content>
+
+                                    <GridPane fx:id="productGrid"
+                                              hgap="14.0"
+                                              vgap="12.0"
+                                              alignment="TOP_CENTER">
+
+                                       <children>
+
+                                          <!-- CHOCOLATE CAKE -->
+                                          <VBox alignment="CENTER"
+                                                spacing="6.0"
+                                                prefWidth="210.0"
+                                                style="-fx-background-color: white; -fx-background-radius: 11; -fx-border-color: #F0E1E7; -fx-border-radius: 11;"
+                                                GridPane.columnIndex="0"
+                                                GridPane.rowIndex="0">
+
+                                             <padding>
+                                                <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+                                             </padding>
+
+                                             <ImageView fitWidth="184.0" fitHeight="88.0"
+                                                        preserveRatio="false">
+                                                <image>
+                                                   <Image url="@/images/neworderpic/chocolate.png"/>
+                                                </image>
+                                             </ImageView>
+
+                                             <Button text="View Details"
+                                                     maxWidth="Infinity"
+                                                     prefHeight="30.0"
+                                                     style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;">
+                                                <cursor><Cursor fx:constant="HAND"/></cursor>
+                                             </Button>
+
+                                          </VBox>
+
+
+                                          <!-- VANILLA CAKE -->
+                                          <VBox alignment="CENTER"
+                                                spacing="6.0"
+                                                prefWidth="210.0"
+                                                style="-fx-background-color: white; -fx-background-radius: 11; -fx-border-color: #F0E1E7; -fx-border-radius: 11;"
+                                                GridPane.columnIndex="1"
+                                                GridPane.rowIndex="0">
+
+                                             <padding>
+                                                <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+                                             </padding>
+
+                                             <ImageView fitWidth="184.0" fitHeight="88.0"
+                                                        preserveRatio="false">
+                                                <image>
+                                                   <Image url="@/images/neworderpic/vanilla.png"/>
+                                                </image>
+                                             </ImageView>
+
+                                             <Button text="View Details"
+                                                     maxWidth="Infinity"
+                                                     prefHeight="30.0"
+                                                     style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;">
+                                                <cursor><Cursor fx:constant="HAND"/></cursor>
+                                             </Button>
+
+                                          </VBox>
+
+
+                                          <!-- RED VELVET CAKE -->
+                                          <VBox alignment="CENTER"
+                                                spacing="6.0"
+                                                prefWidth="210.0"
+                                                style="-fx-background-color: white; -fx-background-radius: 11; -fx-border-color: #F0E1E7; -fx-border-radius: 11;"
+                                                GridPane.columnIndex="0"
+                                                GridPane.rowIndex="1">
+
+                                             <padding>
+                                                <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+                                             </padding>
+
+                                             <ImageView fitWidth="184.0" fitHeight="88.0"
+                                                        preserveRatio="false">
+                                                <image>
+                                                   <Image url="@/images/neworderpic/red-velvet.png"/>
+                                                </image>
+                                             </ImageView>
+
+                                             <Button text="View Details"
+                                                     maxWidth="Infinity"
+                                                     prefHeight="30.0"
+                                                     style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;">
+                                                <cursor><Cursor fx:constant="HAND"/></cursor>
+                                             </Button>
+
+                                          </VBox>
+
+
+                                          <!-- BERRY CHEESECAKE -->
+                                          <VBox alignment="CENTER"
+                                                spacing="6.0"
+                                                prefWidth="210.0"
+                                                style="-fx-background-color: white; -fx-background-radius: 11; -fx-border-color: #F0E1E7; -fx-border-radius: 11;"
+                                                GridPane.columnIndex="1"
+                                                GridPane.rowIndex="1">
+
+                                             <padding>
+                                                <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+                                             </padding>
+
+                                             <ImageView fitWidth="184.0" fitHeight="88.0"
+                                                        preserveRatio="false">
+                                                <image>
+                                                   <Image url="@/images/neworderpic/cheesecake.png"/>
+                                                </image>
+                                             </ImageView>
+
+                                             <Button text="View Details"
+                                                     maxWidth="Infinity"
+                                                     prefHeight="30.0"
+                                                     style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;">
+                                                <cursor><Cursor fx:constant="HAND"/></cursor>
+                                             </Button>
+
+                                          </VBox>
+
+                                       </children>
+
+                                       <columnConstraints>
+                                          <javafx.scene.layout.ColumnConstraints percentWidth="50.0"/>
+                                          <javafx.scene.layout.ColumnConstraints percentWidth="50.0"/>
+                                       </columnConstraints>
+
+                                    </GridPane>
+
+                                 </content>
+                              </ScrollPane>
+
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- RIGHT COLUMN -->
+                  <VBox spacing="12.0" prefWidth="370.0" minWidth="350.0">
+
+                     <children>
+
+                        <!-- ORDER DETAILS -->
+                        <VBox spacing="9.0" prefHeight="190.0"
+                              style="-fx-background-color: #FFF7FA; -fx-background-radius: 13; -fx-border-color: #F0E1E7; -fx-border-radius: 13;">
+
+                           <padding>
+                              <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+                           </padding>
+
+                           <children>
+
+                              <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                 <children>
+
+                                    <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@/images/neworderpic/3.png"/>
+                                       </image>
+                                    </ImageView>
+
+                                    <Label text="Order Details"
+                                           style="-fx-text-fill: #7D173B;">
+                                       <font>
+                                          <Font name="System Bold" size="16.0"/>
+                                       </font>
+                                    </Label>
+
+                                 </children>
+                              </HBox>
+
+                              <GridPane hgap="12.0" vgap="5.0">
+                                 <children>
+
+                                    <VBox spacing="4.0"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="0">
+                                       <children>
+                                          <Label text="Order Date"/>
+                                          <DatePicker fx:id="orderDatePicker" prefWidth="150.0" styleClass="sweet-date-picker"/>
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="4.0"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0">
+                                       <children>
+                                          <Label text="Required Date"/>
+                                          <DatePicker fx:id="requiredDatePicker" prefWidth="150.0" styleClass="sweet-date-picker"/>
+                                       </children>
+                                    </VBox>
+
+                                    <VBox spacing="4.0"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="1"
+                                          GridPane.columnSpan="2">
+                                       <children>
+                                          <Label text="Preparation Employee"/>
+                                          <ComboBox fx:id="preparationEmployeeCombo"
+                                                    maxWidth="Infinity"
+                                                    promptText="Select employee"
+                                                    styleClass="preparation-employee-combo"/>
+                                       </children>
+                                    </VBox>
+
+                                 </children>
+
+                                 <columnConstraints>
+                                    <javafx.scene.layout.ColumnConstraints percentWidth="50.0"/>
+                                    <javafx.scene.layout.ColumnConstraints percentWidth="50.0"/>
+                                 </columnConstraints>
+                              </GridPane>
+
+                              <HBox alignment="CENTER_LEFT" spacing="16.0"
+                                    style="-fx-background-color: #FFF7FA; -fx-background-radius: 10; -fx-border-color: #F1DFE6; -fx-border-radius: 10; -fx-padding: 7 10 7 10;">
+                                 <children>
+                                    <Label text="Payment Method"
+                                           style="-fx-text-fill: #7A1835; -fx-font-weight: bold;"/>
+                                    <RadioButton fx:id="cashPaymentButton" text="Cash" styleClass="payment-option"/>
+                                    <RadioButton fx:id="cardPaymentButton" text="Card" styleClass="payment-option"/>
+                                 </children>
+                              </HBox>
+
+                           </children>
+                        </VBox>
+
+
+                        <!-- SELECTED ITEMS -->
+                        <VBox spacing="8.0" prefHeight="205.0" minHeight="185.0"
+                              style="-fx-background-color: #FFF7FA; -fx-background-radius: 13; -fx-border-color: #F0E1E7; -fx-border-radius: 13;">
+
+                           <padding>
+                              <Insets top="10.0" right="12.0" bottom="10.0" left="12.0"/>
+                           </padding>
+
+                           <children>
+
+                              <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                 <children>
+
+                                    <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@/images/neworderpic/4.png"/>
+                                       </image>
+                                    </ImageView>
+
+                                    <Label text="Selected Items"
+                                           style="-fx-text-fill: #7D173B;">
+                                       <font>
+                                          <Font name="System Bold" size="16.0"/>
+                                       </font>
+                                    </Label>
+
+                                 </children>
+                              </HBox>
+
+                              <TableView fx:id="orderItemsTable"
+                                         prefHeight="140.0"
+                                         VBox.vgrow="ALWAYS"
+                                         styleClass="selected-items-table">
+                                 <columns>
+                                    <TableColumn fx:id="productColumn" text="Product" prefWidth="82.0"/>
+                                    <TableColumn fx:id="sizeColumn" text="Size" prefWidth="42.0"/>
+                                    <TableColumn fx:id="messageColumn" text="Message" prefWidth="62.0"/>
+                                    <TableColumn fx:id="decorationColumn" text="Decoration" prefWidth="72.0"/>
+                                    <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="60.0"/>
+                                    <TableColumn fx:id="prepTypeColumn" text="Preparation" prefWidth="85.0"/>
+                                    <TableColumn fx:id="extraDecorationColumn" text="Extras" prefWidth="60.0"/>
+                                    <TableColumn fx:id="unitPriceColumn" text="Price" prefWidth="55.0"/>
+                                    <TableColumn fx:id="lineTotalColumn" text="Total" prefWidth="55.0"/>
+                                    <TableColumn fx:id="actionColumn" text="Action" prefWidth="78.0"/>
+                                 </columns>
+                              </TableView>
+
+                           </children>
+                        </VBox>
+
+
+                        <!-- ORDER SUMMARY -->
+                        <VBox spacing="5.0" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color: #FFF7FA; -fx-background-radius: 13; -fx-border-color: #F0E1E7; -fx-border-radius: 13;">
+
+                           <padding>
+                              <Insets top="7.0" right="14.0" bottom="7.0" left="14.0"/>
+                           </padding>
+
+                           <children>
+
+                              <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                 <children>
+
+                                    <ImageView fitWidth="30.0" fitHeight="30.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@/images/neworderpic/5.png"/>
+                                       </image>
+                                    </ImageView>
+
+                                    <Label text="Order Summary"
+                                           style="-fx-text-fill: #7D173B;">
+                                       <font>
+                                          <Font name="System Bold" size="16.0"/>
+                                       </font>
+                                    </Label>
+
+                                 </children>
+                              </HBox>
+
+                              <VBox spacing="5.0"
+                                    style="-fx-background-color: white; -fx-background-radius: 8;">
+
+                                 <padding>
+                                    <Insets top="6.0" right="10.0" bottom="6.0" left="10.0"/>
+                                 </padding>
+
+                                 <children>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="Subtotal"/>
+                                          <Region HBox.hgrow="ALWAYS"/>
+                                          <Label fx:id="subtotalLabel" text="0 (nis)"/>
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="Discount"/>
+                                          <Region HBox.hgrow="ALWAYS"/>
+                                          <Label fx:id="discountLabel" text="0 (nis)"/>
+                                       </children>
+                                    </HBox>
+
+                                 </children>
+                              </VBox>
+
+                              <HBox alignment="CENTER"
+                                    prefHeight="36.0"
+                                    style="-fx-background-color: #FBE9EF; -fx-background-radius: 9; -fx-border-color: #F0D5DF; -fx-border-radius: 9;">
+
+                                 <children>
+                                    <Label text="Total"
+                                           style="-fx-text-fill: #7D173B; -fx-font-weight: bold;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="totalLabel"
+                                           text="0 (nis)"
+                                           style="-fx-text-fill: #5B4A50;"/>
+                                 </children>
+
+                                 <padding>
+                                    <Insets left="12.0" right="12.0"/>
+                                 </padding>
+                              </HBox>
+
+                              <HBox alignment="CENTER" spacing="12.0">
+                                 <children>
+
+                                    <Button fx:id="clearOrderButton"
+                                            text="Clear Order"
+                                            maxWidth="Infinity"
+                                            HBox.hgrow="ALWAYS"
+                                            prefHeight="30.0"
+                                            style="-fx-background-color: white; -fx-text-fill: #9B4C6C; -fx-border-color: #E8CBD6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold;">
+                                       <cursor><Cursor fx:constant="HAND"/></cursor>
+                                    </Button>
+
+                                    <Button fx:id="saveOrderButton"
+                                            text="Save Order"
+                                            maxWidth="Infinity"
+                                            HBox.hgrow="ALWAYS"
+                                            prefHeight="30.0"
+                                            style="-fx-background-color: #C45A87; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold;">
+                                       <cursor><Cursor fx:constant="HAND"/></cursor>
+                                    </Button>
+
+                                 </children>
+                              </HBox>
+
+                           </children>
+                        </VBox>
+
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+
+   </children>
+</AnchorPane>
+

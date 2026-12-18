@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="702.0" prefWidth="1162.0" style="-fx-background-color: #FAF8F9;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sweetcorner.controllers.NewOrderDetailsController" fx:id="orderDetailsRoot">
+   <children>
+      <VBox alignment="TOP_CENTER" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #D2A7A8;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="98.0" fitWidth="192.0" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logofinal.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="dashboardNavigationButton" text="Dashboard" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+            <Button fx:id="sidebarNewOrderButton" text="New Order" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: #C45A87; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm4 5v3h3v2h-3v3h-2v-3H8v-2h3v-3h2z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+            <Button fx:id="ordersNavigationButton" text="Orders" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M7 3h10v2h3v18H4V5h3V3zm1 2v2h8V5H8zm1 5v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4zm-4 4v2h2v-2H9zm4 0v2h4v-2h-4z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+            <Button fx:id="customersNavigationButton" text="Customers" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a7 7 0 0 1 14 0v1H2v-1zm14.5-6a6.5 6.5 0 0 1 5.5 6v1h-4v-1a8.8 8.8 0 0 0-2.2-5.8l.7-.2z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+            <Button fx:id="profileNavigationButton" text="Profile" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0v1h-17v-1z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+            <Region VBox.vgrow="ALWAYS" />
+            <Region prefHeight="1.0" minHeight="1.0" maxHeight="1.0" maxWidth="Infinity" style="-fx-background-color: rgba(255,255,255,0.78); -fx-background-radius: 1;">
+               <VBox.margin><Insets top="8.0" bottom="2.0"/></VBox.margin>
+            </Region>
+            <Button fx:id="logoutNavigationButton" text="Logout" maxWidth="Infinity" prefHeight="42.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9;">
+               <graphic><StackPane prefWidth="26.0" prefHeight="26.0" minWidth="26.0" minHeight="26.0" maxWidth="26.0" maxHeight="26.0" alignment="CENTER"><children><SVGPath content="M4 3h9a2 2 0 0 1 2 2v3h-2V5H5v14h8v-3h2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 5 6 4-6 4v-3h-7v-2h7V8z" fill="#FFFFFF"/></children></StackPane></graphic>
+               <cursor><Cursor fx:constant="HAND"/></cursor>
+            </Button>
+         </children>
+      </VBox>
+      <VBox layoutX="230.0" prefHeight="701.0" prefWidth="932.0" spacing="14.0" style="-fx-background-color: FFF9F7;" AnchorPane.bottomAnchor="1.0" AnchorPane.leftAnchor="230.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="10.0" />
+         </padding>
+         <opaqueInsets>
+            <Insets bottom="20.0" left="35.0" right="30.0" top="30.0" />
+         </opaqueInsets>
+         <children>
+            <HBox alignment="CENTER_LEFT" minHeight="55.0" prefHeight="86.0" prefWidth="944.0" spacing="3.0" style="-fx-background-color: #FCEAEC; -fx-background-radius: 0;">
+               <padding>
+                  <Insets bottom="10.0" left="22.0" top="12.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="54.0" fitWidth="93.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/neworderpic/mainicon.png" />
+                     </image>
+                  </ImageView>
+                  <Label prefHeight="34.0" prefWidth="213.0" style="-fx-text-fill: #7A1835;" text="New Order">
+                     <font>
+                        <Font name="System Bold" size="23.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <VBox prefHeight="650.0" prefWidth="950.0" style="-fx-border-color: #F3DDE1; -fx-border-width: 1;">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="6.0" prefWidth="944.0" spacing="140.0" style="-fx-background-radius: 12; -fx-border-color: #F3DDE1;">
+                     <padding>
+                        <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Button maxHeight="43.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="170.0" style="-fx-background-color: #FCE7EC; -fx-text-fill: #C2184B; -fx-background-radius: 8; -fx-border-color: #F6C4D2; -fx-border-radius: 8; -fx-font-size: 14px; -fx-font-weight: BOLD;" text="← Back to Products" fx:id="backToProductsButton">
+                           <padding>
+                              <Insets bottom="10.0" left="18.0" right="16.0" top="10.0" />
+                           </padding>
+                        </Button>
+                        <Label prefHeight="26.0" prefWidth="158.0" style="-fx-text-fill: #790D2D; -fx-font-size: 17px; -fx-font-weight: bold;" text="Product Details" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="447.0" prefWidth="944.0">
+                     <children>
+                        <VBox prefHeight="473.0" prefWidth="406.0" style="-fx-border-color: #F3DDE1;">
+                           <children>
+                              <ImageView fitHeight="238.0" fitWidth="371.0" pickOnBounds="true" preserveRatio="true" fx:id="productImageView">
+                                 <image>
+                                    <Image url="@../images/neworderpic/كيكة%20شوكولاتة%20فاخرة%20بتزيين%20غني.png" />
+                                 </image>
+                              </ImageView>
+                              <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" prefWidth="368.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #7A1835; -fx-font-size: 16px; -fx-font-weight: bold;" text="Chocolate Cake" textAlignment="RIGHT" fx:id="productNameButton">
+                                 <cursor>
+                                    <Cursor fx:constant="HAND" />
+                                 </cursor>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets left="9.0" top="9.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="400.0" prefWidth="550.0" style="-fx-border-color: #F3DDE1;">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="558.0" spacing="3.0">
+                                 <children>
+                                    <Label style="-fx-text-fill: #7A1835;" text="Select Size">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                                 <opaqueInsets>
+                                    <Insets left="4.0" />
+                                 </opaqueInsets>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="130.0" prefWidth="546.0" spacing="12.0">
+                                 <children>
+                                    <VBox prefHeight="108.0" prefWidth="163.0" spacing="15.0" style="-fx-padding: 6; -fx-border-color: #F3DDE1; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" fx:id="smallOptionBox">
+                                       <children>
+                                          <RadioButton mnemonicParsing="false" prefHeight="19.0" prefWidth="70.0" text="Small" fx:id="smallSizeButton">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </RadioButton>
+                                          <Label prefHeight="18.0" prefWidth="59.0" text="40 NIS" fx:id="smallPriceLabel">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                          <Label prefHeight="18.0" prefWidth="68.0" text="Stock: 3" fx:id="smallStockLabel">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="108.0" prefWidth="163.0" spacing="15.0" style="-fx-padding: 6; -fx-border-color: #F3DDE1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-width: 1;" fx:id="mediumOptionBox">
+                                       <children>
+                                          <RadioButton mnemonicParsing="false" prefHeight="20.0" prefWidth="102.0" text="Medium" fx:id="mediumSizeButton">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </RadioButton>
+                                          <Label prefHeight="18.0" prefWidth="59.0" text="60 NIS" fx:id="mediumPriceLabel">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                          <Label prefHeight="18.0" prefWidth="68.0" text="Stock: 2" fx:id="mediumStockLabel">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <VBox layoutX="185.0" layoutY="10.0" prefHeight="108.0" prefWidth="163.0" spacing="15.0" style="-fx-padding: 6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-color: #F3DDE1; -fx-border-width: 1;" fx:id="largeOptionBox">
+                                       <children>
+                                          <RadioButton mnemonicParsing="false" prefHeight="19.0" prefWidth="70.0" text="Large" fx:id="largeSizeButton">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </RadioButton>
+                                          <Label prefHeight="18.0" prefWidth="59.0" text="80 NIS" fx:id="largePriceLabel">
+                                             <font>
+                                                <Font name="System Bold" size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                          <Label prefHeight="18.0" prefWidth="68.0" text="Stock: 1" fx:id="largeStockLabel">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <padding>
+                                                <Insets left="3.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <VBox prefHeight="70.0" prefWidth="550.0" spacing="6.0">
+                                 <children>
+                                    <Label prefHeight="18.0" prefWidth="186.0" style="-fx-text-fill: #7A1835; -fx-font-size: 14; -fx-font-weight: bold;" text="Cake Message (Optional)" />
+                                    <TextField maxWidth="422.0" minWidth="422.0" prefHeight="40.0" prefWidth="422.0" promptText="e.g., Happy Birthday" fx:id="cakeMessageField" />
+                                 </children>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                              </VBox>
+                              <VBox layoutX="10.0" layoutY="140.0" prefHeight="213.0" prefWidth="550.0" spacing="6.0">
+                                 <children>
+                                    <Label prefHeight="20.0" prefWidth="286.0" style="-fx-text-fill: #7A1835; -fx-font-size: 14; -fx-font-weight: bold;" text="Decoration Options (Choose one)" />
+                                    <RadioButton mnemonicParsing="false" prefHeight="18.0" prefWidth="160.0" text="Chocolate Pieces" fx:id="chocolatePiecesRadioButton">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </RadioButton>
+                                    <RadioButton layoutX="10.0" layoutY="47.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="133.0" text="Fruits" fx:id="fruitsRadioButton">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </RadioButton>
+                                    <RadioButton layoutX="10.0" layoutY="72.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="133.0" text="Caramel Drizzle" fx:id="caramelRadioButton">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </RadioButton>
+                                    <RadioButton layoutX="10.0" layoutY="98.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="133.0" text="None" fx:id="noDecorationRadioButton">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font>
+                                    </RadioButton>
+                                    <HBox prefHeight="132.0" prefWidth="550.0">
+                                       <children>
+                                          <VBox prefHeight="69.0" prefWidth="187.0" spacing="2.0">
+                                             <children>
+                                                <Label prefHeight="18.0" prefWidth="186.0" style="-fx-text-fill: #7A1835; -fx-font-size: 14; -fx-font-weight: bold;" text=" Quantity" />
+                                                <Spinner fx:id="quantitySpinner" />
+                                             </children>
+                                          </VBox>
+                                          <VBox minWidth="300.0" prefHeight="76.0" prefWidth="300.0" spacing="7.0">
+                                             <children>
+                                                <Label prefHeight="18.0" prefWidth="186.0" style="-fx-text-fill: #7A1835; -fx-font-size: 14; -fx-font-weight: bold;" text="  Preparation Type" />
+                                                <HBox prefHeight="48.0" prefWidth="300.0" spacing="18.0">
+                                                   <children>
+                                                      <RadioButton mnemonicParsing="false" prefHeight="38.0" prefWidth="144.0" style="-fx-background-radius: 8; -fx-border-color: #F3DDE1; -fx-border-radius: 8; -fx-border-width: 1;" text="From Stock" fx:id="fromStockButton">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                         <padding>
+                                                            <Insets left="3.0" />
+                                                         </padding>
+                                                      </RadioButton>
+                                                      <RadioButton mnemonicParsing="false" prefHeight="38.0" prefWidth="144.0" style="-fx-border-color: #F3DDE1; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-width: 1;" text="Made to Order" fx:id="madeToOrderButton">
+                                                         <font>
+                                                            <Font size="14.0" />
+                                                         </font>
+                                                         <padding>
+                                                            <Insets left="3.0" />
+                                                         </padding>
+                                                      </RadioButton>
+                                                   </children>
+                                                   <opaqueInsets>
+                                                      <Insets bottom="5.0" />
+                                                   </opaqueInsets>
+                                                </HBox>
+                                             </children>
+                                             <opaqueInsets>
+                                                <Insets bottom="30.0" />
+                                             </opaqueInsets>
+                                          </VBox>
+                                       </children>
+                                       <opaqueInsets>
+                                          <Insets top="5.0" />
+                                       </opaqueInsets>
+                                       <padding>
+                                          <Insets bottom="12.0" top="6.0" />
+                                       </padding>
+                                    </HBox>
+                                 </children>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets left="17.0" top="9.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="942.0" spacing="340.0" style="-fx-padding: 15; -fx-background-color: #FCE7EC;">
+                     <children>
+                        <Button maxHeight="43.0" mnemonicParsing="false" prefHeight="43.0" prefWidth="346.0" style="-fx-background-color: #C45A87; -fx-text-fill: #FFFFFF; -fx-background-radius: 8; -fx-border-color: #F6C4D2; -fx-border-radius: 8; -fx-font-size: 14px; -fx-font-weight: BOLD;" text="Add to Order" fx:id="addToOrderButton">
+                           <padding>
+                              <Insets bottom="10.0" left="18.0" right="16.0" top="10.0" />
+                           </padding>
+                        </Button>
+                        <Button maxHeight="43.0" mnemonicParsing="false" prefHeight="42.0" prefWidth="202.0" style="-fx-background-color: #FCE7EC; -fx-text-fill: #C2184B; -fx-background-radius: 8; -fx-border-color: #F6C4D2; -fx-border-radius: 8; -fx-font-size: 14px; -fx-font-weight: BOLD;" text="Cancel" fx:id="cancelButton">
+                           <padding>
+                              <Insets bottom="10.0" left="18.0" right="16.0" top="10.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets top="20.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

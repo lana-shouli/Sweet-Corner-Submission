@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="702"
+            prefWidth="1162"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sweetcorner.controllers.PurchaseFormController"
+            stylesheets="@suppliers.css"
+            styleClass="page">
+
+    <children>
+
+        <!-- SIDEBAR -->
+
+        <VBox alignment="TOP_CENTER"
+              prefWidth="230"
+              spacing="8"
+              styleClass="sidebar"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0">
+
+            <padding>
+                <Insets top="20" bottom="20"
+                        left="20" right="20"/>
+            </padding>
+
+            <ImageView fitHeight="105" fitWidth="140"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../images/logofinal.png"/>
+                </image>
+                <VBox.margin>
+                    <Insets bottom="15"/>
+                </VBox.margin>
+            </ImageView>
+
+            <Button text="Dashboard"
+                    onAction="#openDashboard"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/dashboard.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Orders"
+                    onAction="#openOrders"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/orders.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Customers"
+                    onAction="#openCustomers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/customers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Products"
+                    onAction="#openProducts"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/products.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Employees"
+                    onAction="#openEmployees"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/employees.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Suppliers"
+                    onAction="#openSuppliers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Raw Material"
+                    onAction="#openRawMaterials"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/raw_material.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Purchases"
+                    onAction="#openPurchases"
+                    maxWidth="Infinity"
+                    styleClass="nav-button,nav-active">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Reports"
+                    onAction="#openReports"
+
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/reports.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Profile"
+                    onAction="#openProfile"
+
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/profile.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Region prefHeight="1.0" minHeight="1.0" maxHeight="1.0"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: rgba(255,255,255,0.8); -fx-background-radius: 1;">
+                <VBox.margin><Insets top="8.0" bottom="2.0"/></VBox.margin>
+            </Region>
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/logout.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+        </VBox>
+
+        <!-- MAIN CONTENT -->
+
+        <VBox spacing="16"
+              styleClass="main-content"
+              AnchorPane.leftAnchor="230"
+              AnchorPane.rightAnchor="0"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0">
+
+            <padding>
+                <Insets top="25" bottom="25"
+                        left="30" right="30"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                    <Label text="New Purchase"
+                           styleClass="page-title"/>
+
+                    <Label text="Record received materials and replenish inventory"
+                           styleClass="page-subtitle"/>
+
+                </VBox>
+
+                <Button text="Back"
+                        onAction="#openPurchases"
+                        styleClass="edit-button"/>
+
+            </HBox>
+
+            <!-- Purchase Information -->
+
+            <VBox spacing="15" styleClass="table-card">
+
+                <Label text="Purchase Information"
+                       styleClass="section-title"/>
+
+                <GridPane hgap="20" vgap="15">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Purchase ID"/>
+
+                        <TextField fx:id="purchaseIdField"
+                                   editable="false"
+                                   focusTraversable="false"
+                                   promptText="Automatically assigned"
+                                   styleClass="search-field"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="0">
+
+                        <Label text="Supplier *"/>
+
+                        <ComboBox fx:id="supplierCombo"
+                                  maxWidth="Infinity"
+                                  promptText="Select supplier"
+                                  styleClass="product-form-combo"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="0"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Purchase Date *"/>
+
+                        <DatePicker fx:id="purchaseDatePicker"
+                                    maxWidth="Infinity"/>
+
+                    </VBox>
+
+                    <VBox spacing="5"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1">
+
+                        <Label text="Payment Method *"/>
+
+                        <ComboBox fx:id="paymentCombo"
+                                  maxWidth="Infinity"
+                                  styleClass="product-form-combo"/>
+
+                    </VBox>
+
+                </GridPane>
+
+            </VBox>
+
+            <!-- Purchase Items -->
+
+            <VBox spacing="12"
+                  styleClass="table-card"
+                  VBox.vgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+                        <Label text="Purchased Materials"
+                               styleClass="section-title"/>
+
+                        <Label text="Add received raw materials"
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                    <Button text="+ Existing Material"
+                            onAction="#addExistingMaterial"
+                            styleClass="add-button"/>
+
+                    <Button text="+ New Material"
+                            onAction="#addNewMaterial"
+                            styleClass="add-button"/>
+
+                </HBox>
+
+                <TableView fx:id="itemsTable"
+                           fixedCellSize="46"
+                           styleClass="supplier-table"
+                           VBox.vgrow="ALWAYS">
+
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+
+                    <columns>
+
+                        <TableColumn fx:id="materialColumn"
+                                     text="Material"
+                                     prefWidth="150"/>
+
+                        <TableColumn fx:id="unitColumn"
+                                     text="Unit"
+                                     prefWidth="65"/>
+
+                        <TableColumn fx:id="quantityColumn"
+                                     text="Quantity"
+                                     prefWidth="95"/>
+
+                        <TableColumn fx:id="costColumn"
+                                     text="Unit Cost"
+                                     prefWidth="95"/>
+
+                        <TableColumn fx:id="totalColumn"
+                                     text="Total (NIS)"
+                                     prefWidth="110"/>
+
+                        <TableColumn fx:id="actionsColumn"
+                                     text="Actions"
+                                     minWidth="130"/>
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="Add at least one raw material"/>
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+
+            <!-- Total -->
+
+            <HBox alignment="CENTER_RIGHT"
+                  spacing="20"
+                  style="-fx-background-color: #E2F3E8;
+                         -fx-background-radius: 10;
+                         -fx-padding: 15;">
+
+                <Label text="Total Purchase Cost:"
+                       styleClass="section-title"/>
+
+                <Label fx:id="totalCostLabel"
+                       text="0.00 NIS"
+                       styleClass="page-title"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="15">
+
+                <Button text="Cancel"
+                        onAction="#openPurchases"
+                        styleClass="edit-button"/>
+
+                <Button fx:id="saveButton"
+                        text="Save Purchase &amp; Receive Stock"
+                        onAction="#savePurchase"
+                        styleClass="add-button"/>
+
+            </HBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

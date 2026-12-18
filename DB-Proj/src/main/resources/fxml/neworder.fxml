@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="702.0" prefWidth="1162.0" style="-fx-background-color: #FAF8F9;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="TOP_CENTER" layoutY="-1.0" prefHeight="700.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #D2A7A8;" AnchorPane.bottomAnchor="1.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="-1.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="67.0" fitWidth="142.0" pickOnBounds="true">
+               <image>
+                  <Image url="@../../../Downloads/Generated%20Image%20September%2020,%202026%20-%2012_02AM.png" />
+               </image>
+            </ImageView>
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: #C45A87; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Dashboard">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="30.0" layoutY="145.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Orders">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="30.0" layoutY="96.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Customers">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="30.0" layoutY="144.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Products">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="30.0" layoutY="240.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Expenses">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="30.0" layoutY="288.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Employees">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="30.0" layoutY="336.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Reports">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="30.0" layoutY="432.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Profile">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <Button layoutX="30.0" layoutY="480.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" prefWidth="190.0" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Logout">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+         </children>
+      </VBox>
+      <VBox layoutX="230.0" prefHeight="700.0" prefWidth="946.0" spacing="20.0" style="-fx-background-color: F5F5F5;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="230.0" AnchorPane.rightAnchor="2.7999999999999545" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" fillHeight="false" prefHeight="45.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label style="-fx-text-fill: #333333;" text="New Order">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0">
+               <children>
+                  <VBox prefHeight="200.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #eeeeee; -fx-border-radius: 8; -fx-padding: 15;">
+                     <children>
+                        <Label text="Customer Information">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="10.0" layoutY="10.0" text="Customer Name">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField promptText="Enter customer name" />
+                        <Label layoutX="10.0" layoutY="36.0" text="Phone Number">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <TextField layoutX="10.0" layoutY="61.0" promptText="Enter phone number" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #eeeeee; -fx-padding: 15;">
+                     <children>
+                        <Label text="Order Information">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Order Type">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <ComboBox prefWidth="150.0" />
+                        <Label layoutX="10.0" layoutY="36.0" text="Pickup Date">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <DatePicker />
+                        <Label layoutX="10.0" layoutY="36.0" text="Pickup Time">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <ComboBox layoutX="10.0" layoutY="56.0" prefWidth="150.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox maxWidth="618.0" prefHeight="200.0" prefWidth="618.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #eeeeee;">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label text="Select Products">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <HBox prefHeight="32.0" prefWidth="837.0">
+                     <children>
+                        <TextField prefWidth="300.0" promptText="Search product..." />
+                        <Label text="Category">
+                           <HBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </HBox.margin>
+                        </Label>
+                        <ComboBox prefWidth="150.0" />
+                     </children>
+                  </HBox>
+                  <HBox maxWidth="700.0" prefHeight="86.0" prefWidth="600.0" spacing="10.0">
+                     <children>
+                        <Button lineSpacing="8.0" maxWidth="400.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="58.0" style="-fx-background-color: #C45A87; -fx-text-fill: white;" text="All" />
+                        <Button mnemonicParsing="false" prefWidth="58.0" text="Cakes" />
+                        <Button mnemonicParsing="false" prefWidth="58.0" text="Flowers" />
+                        <Button mnemonicParsing="false" prefWidth="58.0" text="Gifts" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+<AnchorPane prefHeight="702.0" prefWidth="1162.0" style="-fx-background-color:#FFF9F7;" stylesheets="@stockproduction.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sweetcorner.controllers.PreparationDashboardController">
+ <children>
+  <VBox fx:id="sidebarContainer" alignment="TOP_CENTER" prefWidth="230.0" spacing="8.0" style="-fx-background-color:#D2A7A8;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.topAnchor="0">
+   <padding><Insets bottom="20" left="18" right="18" top="24"/></padding>
+   <children>
+    <ImageView fitHeight="105" fitWidth="190" preserveRatio="true"><image><Image url="@/images/logofinal.png"/></image></ImageView>
+    <Button fx:id="dashboardNavigationButton" maxWidth="Infinity" prefHeight="42" text="Dashboard" styleClass="prep-nav-button"><graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor></Button>
+    <Button fx:id="tasksNavigationButton" maxWidth="Infinity" prefHeight="42" text="Tasks" styleClass="prep-nav-button"><graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm-1 6h2v2H8zm4 0h4v2h-4zm-4 4h2v2H8zm4 0h4v2h-4z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor></Button>
+    <Button fx:id="productionNavigationButton" maxWidth="Infinity" prefHeight="42" text="Production" styleClass="prep-nav-button"><graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 2c-3.3 0-6 2.7-6 6v1H4v12h16V9h-2V8c0-3.3-2.7-6-6-6zm-4 7V8a4 4 0 0 1 8 0v1H8zm1 4h6v2H9v-2z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor></Button>
+    <Button fx:id="profileNavigationButton" maxWidth="Infinity" prefHeight="42" text="Profile" styleClass="prep-nav-button"><graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0v1h-17v-1z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor></Button>
+    <Region VBox.vgrow="ALWAYS"/><Region maxHeight="1" prefHeight="1" style="-fx-background-color:rgba(255,255,255,0.8);"><VBox.margin><Insets top="8" bottom="2"/></VBox.margin></Region>
+    <Button fx:id="logoutButton" maxWidth="Infinity" prefHeight="42" text="Logout" styleClass="prep-nav-button"><graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M4 3h9a2 2 0 0 1 2 2v3h-2V5H5v14h8v-3h2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 5 6 4-6 4v-3h-7v-2h7V8z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor></Button>
+   </children>
+  </VBox>
+  <VBox layoutX="230" spacing="13" style="-fx-background-color:#FFF9F7;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="230" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+   <padding><Insets bottom="17" left="20" right="20" top="17"/></padding>
+   <children>
+    <HBox alignment="CENTER_LEFT" prefHeight="72" spacing="12" style="-fx-background-color:#FCEAEC;-fx-background-radius:14;"><padding><Insets left="18" right="18"/></padding><children>
+     <StackPane prefWidth="48" prefHeight="48" style="-fx-background-color:#F8DCE5;-fx-background-radius:14;"><children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="#8D2346" scaleX="1.35" scaleY="1.35"/></children></StackPane>
+     <VBox spacing="3"><children><Label text="Preparation Dashboard" style="-fx-text-fill:#7A1835;"><font><Font name="System Bold" size="22"/></font></Label><Label fx:id="welcomeLabel" text="Welcome" style="-fx-text-fill:#A34C6A;-fx-font-size:13px;"/></children></VBox>
+     <Region HBox.hgrow="ALWAYS"/><VBox alignment="CENTER_RIGHT" spacing="4"><children><Label fx:id="dateLabel" text="Today" style="-fx-text-fill:#7A1835;-fx-font-size:13px;-fx-font-weight:bold;"/><Label fx:id="timeLabel" text="" style="-fx-text-fill:#A34C6A;-fx-font-size:12px;"/></children></VBox>
+    </children></HBox>
+     <HBox alignment="CENTER" spacing="12" prefHeight="92"><children>
+     <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" prefHeight="88" spacing="14" style="-fx-background-color:#FCE7EC;-fx-background-radius:14;-fx-border-color:#F1CAD6;-fx-border-radius:14;"><padding><Insets left="17" right="12"/></padding><children><StackPane prefWidth="42" prefHeight="42" style="-fx-background-color:#F8DCE5;-fx-background-radius:12;"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm-1 6h2v2H8zm4 0h4v2h-4z" fill="#8D2346" scaleX="1.2" scaleY="1.2"/></children></StackPane><VBox spacing="3"><children><Label fx:id="dueTodayCountLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:25px;-fx-font-weight:bold;"/><Label text="Orders Due Today" style="-fx-text-fill:#8D2346;-fx-font-size:12px;"/></children></VBox></children></HBox>
+     <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" prefHeight="88" spacing="14" style="-fx-background-color:#FFF1DF;-fx-background-radius:14;-fx-border-color:#F5E2C8;-fx-border-radius:14;"><padding><Insets left="17" right="12"/></padding><children><StackPane prefWidth="42" prefHeight="42" style="-fx-background-color:#FCE7CF;-fx-background-radius:12;"><children><SVGPath content="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="#8D2346" scaleX="1.5" scaleY="1.5"/></children></StackPane><VBox spacing="3"><children><Label fx:id="readyMonthCountLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:25px;-fx-font-weight:bold;"/><Label text="Ready Now · Ordered Last Month" style="-fx-text-fill:#8D2346;-fx-font-size:12px;"/></children></VBox></children></HBox>
+     <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" prefHeight="88" spacing="14" style="-fx-background-color:#EAF2FA;-fx-background-radius:14;-fx-border-color:#D3E2F0;-fx-border-radius:14;"><padding><Insets left="17" right="12"/></padding><children><StackPane prefWidth="42" prefHeight="42" style="-fx-background-color:#DCEAF5;-fx-background-radius:12;"><children><SVGPath content="M12 2 3 20h18L12 2zm0 5 5.2 11H6.8L12 7zm-1 3v4h2v-4h-2zm0 5v2h2v-2h-2z" fill="#587493" scaleX="1.25" scaleY="1.25"/></children></StackPane><VBox spacing="3"><children><Label fx:id="lowMaterialsCountLabel" text="0" style="-fx-text-fill:#587493;-fx-font-size:25px;-fx-font-weight:bold;"/><Label text="Materials at Minimum" style="-fx-text-fill:#587493;-fx-font-size:12px;"/></children></VBox></children></HBox>
+     <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" prefHeight="88" spacing="14" style="-fx-background-color:#FCE7EC;-fx-background-radius:14;-fx-border-color:#F1CAD6;-fx-border-radius:14;"><padding><Insets left="17" right="12"/></padding><children><StackPane prefWidth="42" prefHeight="42" style="-fx-background-color:#F8DCE5;-fx-background-radius:12;"><children><SVGPath content="M4 7h16v14H4zM8 3h2v6H8zm6 0h2v6h-2zM7 12h3v3H7z" fill="#8D2346" scaleX="1.2" scaleY="1.2"/></children></StackPane><VBox spacing="3"><children><Label fx:id="stockUnitsLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:25px;-fx-font-weight:bold;"/><Label text="Finished Units in Stock" style="-fx-text-fill:#8D2346;-fx-font-size:12px;"/></children></VBox></children></HBox>
+    </children></HBox>
+     <HBox spacing="12" VBox.vgrow="ALWAYS">
+      <VBox HBox.hgrow="ALWAYS" spacing="9" style="-fx-background-color:#FFFCFC;-fx-border-color:#F3D7DF;-fx-border-radius:16;-fx-background-radius:16;-fx-padding:13;"><children>
+       <HBox alignment="CENTER_LEFT" prefHeight="34" spacing="8"><children><StackPane prefWidth="30" prefHeight="30"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm-1 6h2v2H8zm4 0h4v2h-4zm-4 4h2v2H8zm4 0h4v2h-4z" fill="#8D2346" scaleX="1.1" scaleY="1.1"/></children></StackPane><VBox spacing="2"><children><Label text="Assigned Tasks" style="-fx-text-fill:#7A1835;-fx-font-size:16px;-fx-font-weight:bold;"/><Label text="Active orders, sorted by due date" style="-fx-text-fill:#A34C6A;-fx-font-size:11px;"/></children></VBox><Region HBox.hgrow="ALWAYS"/><Button fx:id="viewAllTasksButton" text="View All Tasks" style="-fx-background-color:transparent;-fx-text-fill:#8D2346;-fx-font-size:11px;-fx-font-weight:bold;-fx-cursor:hand;"/></children></HBox>
+       <TableView fx:id="recentTasksTable" VBox.vgrow="ALWAYS" styleClass="sweet-table"><columns>
+        <TableColumn fx:id="orderIdColumn" text="Order ID" prefWidth="75"/>
+        <TableColumn fx:id="customerColumn" text="Customer" prefWidth="125"/>
+        <TableColumn fx:id="itemsColumn" text="Items" prefWidth="200"/>
+        <TableColumn fx:id="dueDateColumn" text="Due Date" prefWidth="100"/>
+        <TableColumn fx:id="statusColumn" text="Status" prefWidth="95"/>
+       </columns></TableView>
+      </children></VBox>
+      <VBox prefWidth="276" minWidth="260" maxWidth="300" spacing="8" style="-fx-background-color:#FFFCFC;-fx-border-color:#F3D7DF;-fx-border-radius:16;-fx-background-radius:16;-fx-padding:13;"><children>
+       <VBox spacing="2"><children><Label text="Weekly Workload" style="-fx-text-fill:#7A1835;-fx-font-size:16px;-fx-font-weight:bold;"/><Label text="Active orders by order date · last 7 days" style="-fx-text-fill:#A34C6A;-fx-font-size:10px;"/></children></VBox>
+       <BarChart fx:id="weeklyTasksChart" VBox.vgrow="ALWAYS" styleClass="preparation-week-chart" animated="false" legendVisible="false" title="">
+        <xAxis><CategoryAxis side="BOTTOM"/></xAxis>
+        <yAxis><NumberAxis side="LEFT" forceZeroInRange="true"/></yAxis>
+       </BarChart>
+      </children></VBox>
+     </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="12" prefHeight="48"><children><Label text="Need to get started?" style="-fx-text-fill:#7A1835;-fx-font-weight:bold;-fx-font-size:12px;"/><Region HBox.hgrow="ALWAYS"/><Button fx:id="openTasksButton" text="Open Tasks" style="-fx-background-color:#C45A87;-fx-text-fill:white;-fx-font-weight:bold;-fx-background-radius:8;-fx-padding:8 18;-fx-cursor:hand;"/><Button fx:id="openProductionButton" text="Record Production" style="-fx-background-color:#FCE7EC;-fx-text-fill:#7A1835;-fx-border-color:#F1CAD6;-fx-border-radius:8;-fx-background-radius:8;-fx-font-weight:bold;-fx-padding:8 18;-fx-cursor:hand;"/></children></HBox>
+   </children>
+  </VBox>
+ </children>
+</AnchorPane>

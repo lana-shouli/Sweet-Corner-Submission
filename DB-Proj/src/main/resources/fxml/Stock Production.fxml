@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<AnchorPane prefHeight="702.0" prefWidth="1162.0" style="-fx-background-color:#FFF9F7;" stylesheets="@stockproduction.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sweetcorner.controllers.PreparationStockProductionController">
+  <children>
+    <VBox alignment="TOP_CENTER" prefWidth="230.0" spacing="8.0" style="-fx-background-color:#D2A7A8;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <padding><Insets top="24" right="18" bottom="20" left="18"/></padding>
+      <children>
+        <ImageView fitWidth="190" fitHeight="105" preserveRatio="true"><image><Image url="@/images/logofinal.png"/></image></ImageView>
+        <Button fx:id="dashboardNavigationButton" maxWidth="Infinity" prefHeight="42" text="Dashboard" styleClass="prep-nav-button">
+          <graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 3L2 11h3v10h6v-6h2v6h6V11h3L12 3z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor>
+        </Button>
+        <Button fx:id="preparationTasksNavigationButton" maxWidth="Infinity" prefHeight="42" text="Tasks" styleClass="prep-nav-button">
+          <graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M8 3h8a2 2 0 0 1 2 2h2v17H4V5h2a2 2 0 0 1 2-2zm1 2v2h6V5H9zm-1 6h2v2H8zm4 0h4v2h-4zm-4 4h2v2H8zm4 0h4v2h-4z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor>
+        </Button>
+        <Button fx:id="stockProductionNavigationButton" maxWidth="Infinity" prefHeight="42" text="Production" styleClass="prep-nav-button">
+          <graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 2c-3.3 0-6 2.7-6 6v1H4v12h16V9h-2V8c0-3.3-2.7-6-6-6zm-4 7V8a4 4 0 0 1 8 0v1H8zm1 4h6v2H9v-2z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor>
+        </Button>
+        <Button fx:id="profileNavigationButton" maxWidth="Infinity" prefHeight="42" text="Profile" styleClass="prep-nav-button">
+          <graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0v1h-17v-1z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor>
+        </Button>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Region maxHeight="1" prefHeight="1" style="-fx-background-color:rgba(255,255,255,0.8);"><VBox.margin><Insets top="8" bottom="2"/></VBox.margin></Region>
+        <Button fx:id="logoutButton" maxWidth="Infinity" prefHeight="42" text="Logout" styleClass="prep-nav-button">
+          <graphic><StackPane prefWidth="26" prefHeight="26"><children><SVGPath content="M4 3h9a2 2 0 0 1 2 2v3h-2V5H5v14h8v-3h2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm12 5 6 4-6 4v-3h-7v-2h7V8z" fill="WHITE"/></children></StackPane></graphic><cursor><Cursor fx:constant="HAND"/></cursor>
+        </Button>
+      </children>
+    </VBox>
+    <VBox layoutX="230" spacing="12" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="230.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <padding><Insets top="20" right="22" bottom="18" left="22"/></padding>
+      <children>
+        <HBox alignment="CENTER_LEFT" prefHeight="62" spacing="12" style="-fx-background-color:#FCE9EE;-fx-background-radius:12;-fx-padding:8 16 8 16;">
+          <children><VBox spacing="2"><children><Label text="Stock Production" style="-fx-font-size:23px;-fx-font-weight:bold;-fx-text-fill:#7A1835;"/><Label fx:id="welcomeLabel" text="Plan and record finished products" style="-fx-font-size:12px;-fx-text-fill:#9A4765;"/></children></VBox><Region HBox.hgrow="ALWAYS"/><Label text="TODAY" style="-fx-font-size:10px;-fx-font-weight:bold;-fx-text-fill:#A55070;"/><Label fx:id="todayLabel" style="-fx-font-size:13px;-fx-font-weight:bold;-fx-text-fill:#7A1835;"/></children>
+        </HBox>
+        <HBox spacing="12" prefHeight="72">
+          <children>
+            <VBox alignment="CENTER_LEFT" spacing="3" HBox.hgrow="ALWAYS" style="-fx-background-color:#F9E1E8;-fx-background-radius:12;-fx-padding:10 16;"><children><Label text="Total finished units" style="-fx-text-fill:#8D2346;-fx-font-size:11px;"/><Label fx:id="finishedUnitsLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:22px;-fx-font-weight:bold;"/></children></VBox>
+            <VBox alignment="CENTER_LEFT" spacing="3" HBox.hgrow="ALWAYS" style="-fx-background-color:#F9E1E8;-fx-background-radius:12;-fx-padding:10 16;"><children><Label text="Product sizes in stock" style="-fx-text-fill:#8D2346;-fx-font-size:11px;"/><Label fx:id="productsInStockLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:22px;-fx-font-weight:bold;"/></children></VBox>
+            <VBox alignment="CENTER_LEFT" spacing="3" HBox.hgrow="ALWAYS" style="-fx-background-color:#F9E1E8;-fx-background-radius:12;-fx-padding:10 16;"><children><Label text="Materials at minimum" style="-fx-text-fill:#8D2346;-fx-font-size:11px;"/><Label fx:id="lowMaterialsLabel" text="0" style="-fx-text-fill:#7A1835;-fx-font-size:22px;-fx-font-weight:bold;"/></children></VBox>
+          </children>
+        </HBox>
+        <HBox spacing="14" VBox.vgrow="ALWAYS">
+          <children>
+            <VBox prefWidth="390" spacing="10" style="-fx-background-color:white;-fx-border-color:#F3D2DC;-fx-border-radius:12;-fx-background-radius:12;-fx-padding:15;" HBox.hgrow="ALWAYS">
+              <children>
+                <Label text="Record Production" style="-fx-font-size:17px;-fx-font-weight:bold;-fx-text-fill:#7A1835;"/>
+                <Label text="Choose a recipe product and batch size." style="-fx-font-size:11px;-fx-text-fill:#8D2346;"/>
+                <Label text="Product and size" style="-fx-font-weight:bold;-fx-text-fill:#7A1835;"/>
+                <ComboBox fx:id="productComboBox" maxWidth="Infinity" prefHeight="38" promptText="Select product / size" styleClass="sweet-product-picker"/>
+                <HBox alignment="CENTER_LEFT" spacing="10"><children><Label text="Quantity to produce" style="-fx-font-weight:bold;-fx-text-fill:#7A1835;"/><Region HBox.hgrow="ALWAYS"/><Spinner fx:id="quantitySpinner" prefWidth="105" prefHeight="36"/></children></HBox>
+                <HBox alignment="CENTER_LEFT" style="-fx-background-color:#FFF5F7;-fx-background-radius:8;-fx-padding:10;"><children><Label text="Current finished stock" style="-fx-text-fill:#8D2346;"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="currentStockLabel" text="—" style="-fx-font-weight:bold;-fx-text-fill:#7A1835;"/></children></HBox>
+                <Label text="Recipe material check" style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#7A1835;"/>
+                <Label fx:id="recipeStatusLabel" wrapText="true" minHeight="34" style="-fx-text-fill:#8D2346;-fx-font-size:11px;"/>
+                <TableView fx:id="materialsTable" prefHeight="210" VBox.vgrow="ALWAYS" style="-fx-background-radius:8;-fx-border-color:#F3D2DC;-fx-border-radius:8;">
+                  <columns>
+                    <TableColumn fx:id="materialNameColumn" text="Material" prefWidth="140"/>
+                    <TableColumn fx:id="requiredColumn" text="Required" prefWidth="78"/>
+                    <TableColumn fx:id="availableColumn" text="Available" prefWidth="78"/>
+                    <TableColumn fx:id="unitColumn" text="Unit" prefWidth="60"/>
+                    <TableColumn fx:id="availabilityColumn" text="Availability" prefWidth="100"/>
+                  </columns>
+                </TableView>
+                <Button fx:id="recordProductionButton" maxWidth="Infinity" prefHeight="42" text="Record Production" style="-fx-background-color:#C45A87;-fx-background-radius:9;-fx-text-fill:white;-fx-font-weight:bold;-fx-font-size:13px;">
+                  <cursor><Cursor fx:constant="HAND"/></cursor>
+                </Button>
+              </children>
+            </VBox>
+            <VBox prefWidth="390" spacing="10" style="-fx-background-color:white;-fx-border-color:#F3D2DC;-fx-border-radius:12;-fx-background-radius:12;-fx-padding:15;" HBox.hgrow="ALWAYS">
+              <children>
+                <HBox alignment="CENTER_LEFT"><children><Label text="Finished Product Stock" style="-fx-font-size:17px;-fx-font-weight:bold;-fx-text-fill:#7A1835;"/><Region HBox.hgrow="ALWAYS"/><Label text="Live inventory" style="-fx-text-fill:#A55070;-fx-font-size:11px;"/></children></HBox>
+                <Label text="Current ready-product quantities. Recording production updates this stock and deducts the recipe materials." wrapText="true" prefHeight="34" style="-fx-font-size:11px;-fx-text-fill:#8D2346;"/>
+                <TableView fx:id="finishedStockTable" VBox.vgrow="ALWAYS" style="-fx-background-radius:8;-fx-border-color:#F3D2DC;-fx-border-radius:8;">
+                  <columns>
+                    <TableColumn fx:id="stockProductColumn" text="Product" prefWidth="180"/>
+                    <TableColumn fx:id="stockSizeColumn" text="Size" prefWidth="100"/>
+                    <TableColumn fx:id="stockQuantityColumn" text="In Stock" prefWidth="95"/>
+                  </columns>
+                </TableView>
+              </children>
+            </VBox>
+          </children>
+        </HBox>
+      </children>
+    </VBox>
+  </children>
+</AnchorPane>

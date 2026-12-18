@@ -1,0 +1,186 @@
+/* Sweet Corner styling for the order table, payment choice, and date fields. */
+
+.selected-items-table {
+    -fx-background-color: #FFFCFC;
+    -fx-background-radius: 9;
+    -fx-border-color: #F2D8E0;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: #F6E7EB;
+    -fx-control-inner-background: #FFFCFC;
+    -fx-control-inner-background-alt: #FFF7FA;
+    -fx-selection-bar: #FCE7EC;
+    -fx-selection-bar-non-focused: #FCE7EC;
+    -fx-padding: 2;
+}
+
+.selected-items-table .column-header-background {
+    -fx-background-color: #C45A87;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 2 0 2 0;
+}
+
+.selected-items-table .column-header,
+.selected-items-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #D27DA0 transparent;
+    -fx-size: 34px;
+}
+
+.selected-items-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.selected-items-table .table-row-cell {
+    -fx-background-color: #FFFCFC;
+    -fx-border-color: transparent transparent #F7E9ED transparent;
+    -fx-cell-size: 38px;
+}
+
+.selected-items-table .table-row-cell:odd {
+    -fx-background-color: #FFF8FA;
+}
+
+.selected-items-table .table-row-cell:selected {
+    -fx-background-color: #F7E8ED;
+}
+
+.selected-items-table .table-cell {
+    -fx-text-fill: #573341;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER;
+    -fx-border-color: transparent #F8E9ED transparent transparent;
+}
+
+.selected-items-table .placeholder .label {
+    -fx-text-fill: #A57B8B;
+    -fx-font-size: 12px;
+}
+
+.sweet-date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #EBCAD5;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+}
+
+.sweet-date-picker:focused {
+    -fx-border-color: #C45A87;
+    -fx-border-width: 1.5;
+}
+
+.sweet-date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6F3347;
+    -fx-background-radius: 8 0 0 8;
+    -fx-padding: 6 8 6 9;
+}
+
+.sweet-date-picker > .arrow-button {
+    -fx-background-color: #FCE7EC;
+    -fx-background-radius: 0 7 7 0;
+    -fx-border-color: transparent transparent transparent #EBCAD5;
+}
+
+.sweet-date-picker > .arrow-button > .arrow {
+    -fx-background-color: #A23D65;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #C45A87;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #6F3347;
+    -fx-border-color: #F8E9ED;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #FCE7EC;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #C45A87;
+    -fx-text-fill: white;
+}
+
+.payment-option {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 6 4 4;
+    -fx-text-fill: #6F3347;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.payment-option:selected {
+    -fx-text-fill: #A23D65;
+}
+
+.payment-option .radio {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: #D39AAF;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 1em;
+    -fx-background-radius: 1em;
+    -fx-padding: 3;
+}
+
+.payment-option:selected .radio .dot {
+    -fx-background-color: #C45A87;
+    -fx-background-radius: 1em;
+}
+
+.preparation-employee-combo {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #EBCAD5;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+}
+
+.preparation-employee-combo:focused {
+    -fx-border-color: #C45A87;
+    -fx-border-width: 1.5;
+}
+
+.preparation-employee-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6F3347;
+    -fx-padding: 6 9 6 9;
+}
+
+.preparation-employee-combo > .arrow-button {
+    -fx-background-color: #FCE7EC;
+    -fx-background-radius: 0 7 7 0;
+    -fx-border-color: transparent transparent transparent #EBCAD5;
+}
+
+.preparation-employee-combo > .arrow-button > .arrow {
+    -fx-background-color: #A23D65;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #EBCAD5;
+    -fx-border-radius: 8;
+}
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #FCE7EC;
+    -fx-text-fill: #7A1835;
+}

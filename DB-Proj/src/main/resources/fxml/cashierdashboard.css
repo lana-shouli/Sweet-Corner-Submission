@@ -1,0 +1,34 @@
+.dashboard-root { -fx-background-color: #FFFCFC; -fx-font-family: "Segoe UI", Arial; }
+.sidebar { -fx-background-color: #D2A7A8; }
+.side-button { -fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 46; -fx-graphic-text-gap: 9; -fx-pref-height: 42; }
+.side-button:hover { -fx-background-color: rgba(255,255,255,0.18); -fx-translate-x: 3; }
+.side-button.active { -fx-background-color: #C45A87; }
+.sidebar-divider { -fx-background-color: rgba(255,255,255,0.78); -fx-background-radius: 1; }
+.main-area { -fx-background-color: #FFFCFC; }
+.top-header { -fx-min-height: 74; -fx-padding: 0 2 4 2; }
+.page-title { -fx-text-fill: #7D173B; -fx-font-size: 27px; -fx-font-weight: bold; }
+.welcome-text { -fx-text-fill: #7D173B; -fx-font-size: 17px; }
+.header-info { -fx-padding: 8 10 8 10; }
+.header-icon { -fx-text-fill: #7D173B; -fx-font-size: 23px; -fx-font-weight: bold; }
+.header-value { -fx-text-fill: #7D173B; -fx-font-size: 14px; }
+.header-divider { -fx-background-color: #D2A7A8; }
+.stat-card { -fx-background-color: linear-gradient(to bottom right, #FBE7EC, #F8DDE4); -fx-background-radius: 18; -fx-border-color: #F5D2DD; -fx-border-radius: 18; -fx-border-width: 1; }
+.stat-icon { -fx-text-fill: #7D173B; -fx-font-size: 35px; -fx-font-weight: bold; }
+.stat-value { -fx-text-fill: #7D173B; -fx-font-size: 33px; -fx-font-weight: bold; }
+.sales-value { -fx-font-size: 30px; }
+.side-button:focused { -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-effect: none; }
+.stat-caption { -fx-text-fill: #7D173B; -fx-font-size: 15px; -fx-padding: 0 0 0 55; }
+.recent-panel { -fx-background-color: #FFFCFC; -fx-background-radius: 17; -fx-border-color: #F3CDD7; -fx-border-radius: 17; -fx-border-width: 1.2; }
+.section-icon { -fx-text-fill: #7D173B; -fx-font-size: 28px; -fx-font-weight: bold; }
+.section-title { -fx-text-fill: #7D173B; -fx-font-size: 21px; -fx-font-weight: bold; }
+.view-all-button { -fx-background-color: transparent; -fx-text-fill: #7D173B; -fx-font-size: 14px; -fx-font-weight: bold; }
+.view-all-button:hover { -fx-text-fill: #C45A87; }
+.recent-orders-table { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 2 0 0 0; }
+.recent-orders-table .column-header-background { -fx-background-color: #F7DDE4; -fx-background-radius: 10 10 0 0; }
+.recent-orders-table .column-header, .recent-orders-table .filler { -fx-background-color: transparent; -fx-size: 44px; -fx-border-color: transparent transparent #F1CAD5 transparent; }
+.recent-orders-table .column-header .label { -fx-text-fill: #7D173B; -fx-font-size: 14px; -fx-font-weight: bold; }
+.recent-orders-table .table-row-cell { -fx-background-color: #FFFCFC; -fx-cell-size: 48px; -fx-border-color: transparent transparent #F5E1E7 transparent; -fx-text-background-color: #402C33; }
+.recent-orders-table .table-row-cell:odd { -fx-background-color: #FFF7F9; }
+.recent-orders-table .table-row-cell:selected { -fx-background-color: #F7E4EB; }
+.recent-orders-table .table-cell { -fx-alignment: CENTER; -fx-border-color: transparent #F4E5E9 transparent transparent; -fx-font-size: 13px; }
+.recent-orders-table .virtual-flow .scroll-bar:vertical { -fx-pref-width: 9; }

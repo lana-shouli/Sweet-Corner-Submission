@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="702.0"
+            prefWidth="1162.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sweetcorner.controllers.CustomerController"
+            stylesheets="@suppliers.css"
+            styleClass="page">
+
+    <children>
+
+        <!-- SIDEBAR -->
+
+        <VBox alignment="TOP_CENTER"
+              prefWidth="230"
+              spacing="8"
+              styleClass="sidebar"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0">
+
+            <padding>
+                <Insets top="20" bottom="20"
+                        left="20" right="20"/>
+            </padding>
+
+            <ImageView fitHeight="105" fitWidth="140"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../images/logofinal.png"/>
+                </image>
+                <VBox.margin>
+                    <Insets bottom="15"/>
+                </VBox.margin>
+            </ImageView>
+
+            <!-- Dashboard -->
+
+            <Button onAction="#navigateSidebar" text="Dashboard"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/dashboard.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Orders -->
+
+            <Button onAction="#navigateSidebar" text="Orders"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/orders.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Customers -->
+
+            <Button onAction="#navigateSidebar" text="Customers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button,nav-active">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/customers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Products -->
+
+            <Button onAction="#navigateSidebar" text="Products"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/products.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Employees -->
+
+            <Button onAction="#navigateSidebar" text="Employees"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/employees.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Suppliers -->
+
+            <Button onAction="#navigateSidebar" text="Suppliers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Raw Material -->
+
+            <Button onAction="#navigateSidebar" text="Raw Material"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/raw_material.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Purchases -->
+
+            <Button text="Purchases"
+                    onAction="#openPurchases"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+
+            </Button>
+            <!-- Reports -->
+
+                        <Button onAction="#navigateSidebar" text="Purchases"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
+                    styleClass="nav-button">
+               <graphic>
+                  <ImageView fitWidth="22.0" fitHeight="22.0" preserveRatio="true">
+                     <image><Image url="@../images/sidebar-icons/suppliers.png"/></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+
+<Button onAction="#navigateSidebar" text="Reports"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/reports.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Profile -->
+
+            <Button onAction="#navigateSidebar" text="Profile"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/profile.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <!-- Logout -->
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Region maxHeight="1.0" maxWidth="Infinity" minHeight="1.0" prefHeight="1.0" style="-fx-background-color: rgba(255,255,255,0.8);">
+                <VBox.margin><Insets top="8.0" bottom="2.0" /></VBox.margin>
+            </Region>
+            <Button onAction="#navigateSidebar" text="Logout"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22"
+                               preserveRatio="true">
+                        <image>
+                            <Image url="@../images/sidebar-icons/logout.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+        </VBox>
+
+        <!-- MAIN CONTENT -->
+
+        <VBox spacing="20"
+              styleClass="main-content"
+              AnchorPane.leftAnchor="230.0"
+              AnchorPane.rightAnchor="0.0"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0">
+
+            <padding>
+                <Insets top="25" bottom="25"
+                        left="30" right="30"/>
+            </padding>
+
+            <VBox spacing="6">
+
+                <Label text="Customers"
+                       styleClass="page-title"/>
+
+                <Label text="Manage customer information"
+                       styleClass="page-subtitle"/>
+
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="20">
+
+                <TextField fx:id="searchField"
+                           promptText="Search by name, ID or phone..."
+                           styleClass="search-field"
+                           HBox.hgrow="ALWAYS"/>
+
+
+
+            </HBox>
+
+            <VBox spacing="10"
+                  styleClass="table-card"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="Customer Directory"
+                       styleClass="section-title"/>
+
+                <Label text="View and manage your registered customers"
+                       styleClass="page-subtitle"/>
+
+                <TableView fx:id="customerTable"
+                           styleClass="supplier-table"
+                           fixedCellSize="46"
+                           VBox.vgrow="ALWAYS">
+
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+
+                    <columns>
+
+                        <TableColumn fx:id="idColumn"
+                                     text="Customer ID"
+                                     prefWidth="100"/>
+
+                        <TableColumn fx:id="nameColumn"
+                                     text="Full Name"
+                                     prefWidth="230"/>
+
+                        <TableColumn fx:id="phoneColumn"
+                                     text="Phone Number"
+                                     prefWidth="200"/>
+
+                        <TableColumn fx:id="actionsColumn"
+                                     text="Actions"
+                                     prefWidth="200"/>
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="No customers found"
+                               styleClass="page-subtitle"/>
+                    </placeholder>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="702.0"
+            prefWidth="1162.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sweetcorner.controllers.OrderDetailsController"
+            stylesheets="@suppliers.css"
+            styleClass="page order-details-page">
+
+   <children>
+
+      <!-- SIDEBAR -->
+
+      <VBox alignment="TOP_CENTER"
+            prefWidth="230"
+            spacing="8"
+            styleClass="sidebar"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0">
+
+         <padding>
+            <Insets top="20" bottom="20"
+                    left="20" right="20"/>
+         </padding>
+
+         <ImageView fitHeight="105" fitWidth="140"
+                    preserveRatio="true">
+            <image>
+               <Image url="@../images/logofinal.png"/>
+            </image>
+            <VBox.margin>
+               <Insets bottom="15"/>
+            </VBox.margin>
+         </ImageView>
+
+         <Button onAction="#navigateSidebar" text="Dashboard"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/dashboard.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Orders"
+                 maxWidth="Infinity"
+                 styleClass="nav-button,nav-active">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/orders.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Customers"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/customers.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Products"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/products.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Employees"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/employees.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Suppliers"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/suppliers.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Raw Material"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/raw_material.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+                  <Button onAction="#navigateSidebar" text="Purchases"
+                 alignment="CENTER_LEFT"
+                 graphicTextGap="14.0"
+                 maxWidth="1.7976931348623157E308"
+                 prefHeight="42.0"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22.0" fitHeight="22.0" preserveRatio="true">
+                  <image><Image url="@../images/sidebar-icons/suppliers.png"/></image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+<Button onAction="#navigateSidebar" text="Reports"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/reports.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Button onAction="#navigateSidebar" text="Profile"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/profile.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+         <Region VBox.vgrow="ALWAYS" />
+            <Region maxHeight="1.0" maxWidth="Infinity" minHeight="1.0" prefHeight="1.0" style="-fx-background-color: rgba(255,255,255,0.8);">
+                <VBox.margin><Insets top="8.0" bottom="2.0" /></VBox.margin>
+            </Region>
+            <Button onAction="#navigateSidebar" text="Logout"
+                 maxWidth="Infinity"
+                 styleClass="nav-button">
+            <graphic>
+               <ImageView fitWidth="22" fitHeight="22">
+                  <image>
+                     <Image url="@../images/sidebar-icons/logout.png"/>
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+
+      </VBox>
+
+      <!-- MAIN CONTENT -->
+
+      <VBox spacing="15"
+            styleClass="main-content order-details-content"
+            AnchorPane.leftAnchor="230.0"
+            AnchorPane.rightAnchor="0.0"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0">
+
+         <padding>
+            <Insets top="25" bottom="25"
+                    left="30" right="30"/>
+         </padding>
+
+         <!-- Header -->
+
+         <HBox alignment="CENTER_LEFT" spacing="15">
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+               <Label text="Order Details"
+                      styleClass="page-title"/>
+
+               <Label text="View order information and preparation details"
+                      styleClass="page-subtitle"/>
+
+            </VBox>
+
+            <Button text="Back to Orders"
+                    onAction="#openOrders"
+                    styleClass="edit-button"/>
+
+         </HBox>
+
+         <!-- Order Information -->
+
+         <VBox spacing="16" styleClass="table-card order-info-card">
+
+            <Label text="Order Information"
+                   styleClass="section-title"/>
+
+            <GridPane hgap="20" vgap="15">
+
+               <columnConstraints>
+                  <ColumnConstraints percentWidth="25"/>
+                  <ColumnConstraints percentWidth="25"/>
+                  <ColumnConstraints percentWidth="25"/>
+                  <ColumnConstraints percentWidth="25"/>
+               </columnConstraints>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="0"
+                     GridPane.rowIndex="0">
+
+                  <Label text="Order ID"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="orderIdLabel"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="1"
+                     GridPane.rowIndex="0">
+
+                  <Label text="Customer"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="customerNameLabel"
+                         styleClass="order-detail-value"/>
+
+                  <Label fx:id="customerPhoneLabel"
+                         styleClass="order-detail-secondary"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="2"
+                     GridPane.rowIndex="0">
+
+                  <Label text="Order Date"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="orderDateLabel"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="3"
+                     GridPane.rowIndex="0">
+
+                  <Label text="Required Date"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="requiredDateLabel"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="0"
+                     GridPane.rowIndex="1">
+
+                  <Label text="Status"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="statusLabel"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="1"
+                     GridPane.rowIndex="1">
+
+                  <Label text="Payment Method"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="paymentLabel"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="2"
+                     GridPane.rowIndex="1">
+
+                  <Label text="Cashier"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="cashierLabel"
+                         wrapText="true"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+               <VBox spacing="7" styleClass="order-detail-cell"
+                     GridPane.columnIndex="3"
+                     GridPane.rowIndex="1">
+
+                  <Label text="Assigned Employee"
+                         styleClass="page-subtitle"/>
+
+                  <Label fx:id="employeeLabel"
+                         wrapText="true"
+                         styleClass="order-detail-value"/>
+
+               </VBox>
+
+            </GridPane>
+
+         </VBox>
+
+         <!-- Order Items -->
+
+         <VBox spacing="10"
+               styleClass="table-card order-items-card"
+               VBox.vgrow="ALWAYS">
+
+            <Label text="Order Items"
+                   styleClass="section-title"/>
+
+            <TableView fx:id="orderItemsTable"
+                       styleClass="supplier-table"
+                       fixedCellSize="46"
+                       VBox.vgrow="ALWAYS">
+
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+               </columnResizePolicy>
+
+               <columns>
+
+                  <TableColumn fx:id="productColumn"
+                               text="Product"
+                               prefWidth="130"/>
+
+                  <TableColumn fx:id="sizeColumn"
+                               text="Size"
+                               prefWidth="65"/>
+
+                  <TableColumn fx:id="quantityColumn"
+                               text="Quantity"
+                               prefWidth="75"/>
+
+                  <TableColumn fx:id="priceColumn"
+                               text="Unit Price"
+                               prefWidth="85"/>
+
+                  <TableColumn fx:id="preparationColumn"
+                               text="Preparation"
+                               prefWidth="115"/>
+
+                  <TableColumn fx:id="messageColumn"
+                               text="Cake Message"
+                               prefWidth="125"/>
+
+                  <TableColumn fx:id="decorationColumn"
+                               text="Decoration"
+                               prefWidth="105"/>
+
+                  <TableColumn fx:id="lineTotalColumn"
+                               text="Total"
+                               prefWidth="80"/>
+
+               </columns>
+
+               <placeholder>
+                  <Label text="No items found"/>
+               </placeholder>
+
+            </TableView>
+
+         </VBox>
+
+         <!-- Payment Summary -->
+
+         <HBox spacing="15">
+
+            <VBox spacing="7"
+                  alignment="CENTER"
+                  prefHeight="82"
+                  maxWidth="Infinity"
+                  HBox.hgrow="ALWAYS"
+                  styleClass="order-summary-card">
+
+               <Label text="Subtotal"
+                      styleClass="page-subtitle"/>
+
+               <Label fx:id="subtotalLabel"
+                      styleClass="section-title"/>
+
+            </VBox>
+
+            <VBox spacing="7"
+                  alignment="CENTER"
+                  prefHeight="82"
+                  maxWidth="Infinity"
+                  HBox.hgrow="ALWAYS"
+                  styleClass="order-summary-card">
+
+               <Label text="Discount"
+                      styleClass="page-subtitle"/>
+
+               <Label fx:id="discountLabel"
+                      styleClass="section-title"/>
+
+            </VBox>
+
+            <VBox spacing="7"
+                  alignment="CENTER"
+                  prefHeight="82"
+                  maxWidth="Infinity"
+                  HBox.hgrow="ALWAYS"
+                  styleClass="order-summary-card,order-total-card">
+
+               <Label text="Total Amount"
+                      styleClass="page-subtitle"/>
+
+               <Label fx:id="totalLabel"
+                      styleClass="page-title"/>
+
+            </VBox>
+
+         </HBox>
+
+         <HBox alignment="CENTER_RIGHT">
+
+            <Button fx:id="printOrderButton"
+                    text="Save Order PDF"
+                    onAction="#printOrder"
+                    prefWidth="150"
+                    styleClass="add-button"/>
+
+         </HBox>
+
+      </VBox>
+
+   </children>
+
+</AnchorPane>

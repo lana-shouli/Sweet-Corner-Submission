@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity"
+            maxWidth="-Infinity"
+            minHeight="-Infinity"
+            minWidth="-Infinity"
+            prefHeight="702.0"
+            prefWidth="1162.0"
+            style="-fx-background-color: #FAF8F9;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sweetcorner.controllers.ManagerDashboardController"
+   stylesheets="@suppliers.css">
+
+   <children>
+
+      <!-- ================= SIDEBAR ================= -->
+
+      <VBox alignment="TOP_CENTER"
+            layoutY="-1.0"
+            prefHeight="700.0"
+            prefWidth="230.0"
+            spacing="8.0"
+            styleClass="sidebar"
+            AnchorPane.bottomAnchor="1.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.topAnchor="-1.0">
+
+         <padding>
+            <Insets bottom="20.0"
+                    left="20.0"
+                    right="20.0"
+                    top="20.0"/>
+         </padding>
+
+         <children>
+
+            <!-- Logo -->
+            <ImageView fitHeight="105.0"
+                       fitWidth="140.0"
+                       pickOnBounds="true"
+                       preserveRatio="true">
+
+               <image>
+                  <Image url="@../images/logofinal.png"/>
+               </image>
+
+               <VBox.margin>
+                  <Insets bottom="15.0"/>
+               </VBox.margin>
+            </ImageView>
+
+
+            <!-- Dashboard -->
+            <Button onAction="#navigateSidebar" text="Dashboard"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button,nav-active">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/dashboard.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Orders -->
+            <Button onAction="#navigateSidebar" text="Orders"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/orders.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Customers -->
+            <Button onAction="#navigateSidebar" text="Customers"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/customers.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Products -->
+            <Button onAction="#navigateSidebar" text="Products"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/products.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Employees -->
+            <Button onAction="#navigateSidebar" text="Employees"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/employees.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Suppliers -->
+            <Button onAction="#navigateSidebar" text="Suppliers"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/suppliers.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Raw Material -->
+            <Button onAction="#navigateSidebar" text="Raw Material"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/raw_material.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+            <Button text="Purchases"
+                    onAction="#openPurchases"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22" fitHeight="22"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/suppliers.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+            </Button>
+
+
+            <!-- Reports -->
+                        <Button onAction="#navigateSidebar" text="Purchases"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
+                    styleClass="nav-button">
+               <graphic>
+                  <ImageView fitWidth="22.0" fitHeight="22.0" preserveRatio="true">
+                     <image><Image url="@../images/sidebar-icons/suppliers.png"/></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+
+<Button onAction="#navigateSidebar" text="Reports"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/reports.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Profile -->
+            <Button onAction="#navigateSidebar" text="Profile"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/profile.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+
+            <!-- Logout -->
+            <Region VBox.vgrow="ALWAYS" />
+            <Region maxHeight="1.0" maxWidth="Infinity" minHeight="1.0" prefHeight="1.0" style="-fx-background-color: rgba(255,255,255,0.8);">
+                <VBox.margin><Insets top="8.0" bottom="2.0" /></VBox.margin>
+            </Region>
+            <Button onAction="#navigateSidebar" text="Logout"
+                    alignment="CENTER_LEFT"
+                    graphicTextGap="14.0"
+                    maxWidth="1.7976931348623157E308"
+                    styleClass="nav-button">
+
+               <graphic>
+                  <ImageView fitWidth="22.0"
+                             fitHeight="22.0"
+                             preserveRatio="true">
+                     <image>
+                        <Image url="@../images/sidebar-icons/logout.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+
+               <cursor>
+                  <Cursor fx:constant="HAND"/>
+               </cursor>
+            </Button>
+
+         </children>
+      </VBox>
+
+
+      <!-- ================= MAIN DASHBOARD ================= -->
+
+      <VBox layoutX="230.0"
+            prefHeight="700.0"
+            prefWidth="946.0"
+            spacing="20.0"
+            style="-fx-background-color: #F5F5F5;"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="230.0"
+            AnchorPane.rightAnchor="2.8"
+            AnchorPane.topAnchor="0.0">
+
+         <padding>
+            <Insets bottom="25.0"
+                    left="30.0"
+                    right="30.0"
+                    top="25.0"/>
+         </padding>
+
+         <children>
+
+            <!-- Welcome -->
+            <Label fx:id="managerNameLabel"
+                   prefHeight="30.0"
+                   prefWidth="834.0"
+                   style="-fx-text-fill: #970D35;
+                              -fx-font-size: 24px;
+                              -fx-font-weight: bold;"
+                   text="Welcome back!"/>
+
+            <Label prefHeight="35.0"
+                   prefWidth="273.0"
+                   style="-fx-text-fill: #8A6675;
+                              -fx-font-size: 13px;"
+                   text="Here’s what’s happening with Sweet Corner"/>
+
+
+            <!-- Dashboard Cards -->
+            <HBox prefHeight="110.0"
+                  prefWidth="200.0"
+                  spacing="20.0">
+
+               <children>
+
+                  <VBox alignment="CENTER"
+                        maxWidth="190.0"
+                        prefHeight="94.0"
+                        prefWidth="134.0"
+                        spacing="8.0"
+                        style="-fx-background-color: #FBE7EC;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #F1CAD6;
+                                     -fx-border-radius: 12;">
+
+                     <children>
+                        <Label alignment="CENTER"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 12px;
+                                              -fx-font-weight: bold;"
+                               text="Today's Sales"/>
+
+                        <Label fx:id="todaySalesLabel"
+                               style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"
+                               text="₪0.00"/>
+                     </children>
+                  </VBox>
+
+
+                  <VBox alignment="CENTER"
+                        maxWidth="190.0"
+                        prefHeight="94.0"
+                        prefWidth="134.0"
+                        spacing="8.0"
+                        style="-fx-background-color: #FBE7EC;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #F1CAD6;
+                                     -fx-border-radius: 12;">
+
+                     <children>
+                        <Label alignment="CENTER"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 12px;
+                                              -fx-font-weight: bold;"
+                               text="Today's Orders"/>
+
+                        <Label fx:id="todayOrdersLabel"
+                               style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"
+                               text="0"/>
+                     </children>
+                  </VBox>
+
+
+                  <VBox alignment="CENTER"
+                        maxWidth="190.0"
+                        prefHeight="94.0"
+                        prefWidth="134.0"
+                        spacing="8.0"
+                        style="-fx-background-color: #FBE7EC;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #F1CAD6;
+                                     -fx-border-radius: 12;">
+
+                     <children>
+                        <Label alignment="CENTER"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 12px;
+                                              -fx-font-weight: bold;"
+                               text="Pending Orders"/>
+
+                        <Label fx:id="pendingOrdersLabel"
+                               style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"
+                               text="0"/>
+                     </children>
+                  </VBox>
+
+
+                  <VBox alignment="CENTER"
+                        maxWidth="190.0"
+                        prefHeight="94.0"
+                        prefWidth="134.0"
+                        spacing="8.0"
+                        style="-fx-background-color: #FBE7EC;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #F1CAD6;
+                                     -fx-border-radius: 12;">
+
+                     <children>
+                        <Label alignment="CENTER"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 12px;
+                                              -fx-font-weight: bold;"
+                               text="Low Stock"/>
+
+                        <Label fx:id="lowStockLabel"
+                               style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"
+                               text="0"/>
+                     </children>
+                  </VBox>
+
+
+                  <VBox alignment="CENTER"
+                        maxWidth="190.0"
+                        prefHeight="94.0"
+                        prefWidth="134.0"
+                        spacing="8.0"
+                        style="-fx-background-color: #FBE7EC;
+                                     -fx-background-radius: 12;
+                                     -fx-border-color: #F1CAD6;
+                                     -fx-border-radius: 12;">
+
+                     <children>
+                        <Label alignment="CENTER"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 12px;
+                                              -fx-font-weight: bold;"
+                               text="Employees"/>
+
+                        <Label fx:id="employeesLabel"
+                               style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 22px;
+                                              -fx-font-weight: bold;"
+                               text="0"/>
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+
+
+            <!-- Sales Chart and Quick Alerts -->
+            <HBox prefHeight="200.0"
+                  prefWidth="200.0"
+                  spacing="20.0">
+
+               <children>
+
+                  <!-- Sales Chart -->
+                  <VBox maxWidth="606.0"
+                        prefHeight="217.0"
+                        prefWidth="606.0"
+                        spacing="10.0"
+                        style="-fx-background-color: #FFFFFF;
+                                     -fx-background-radius: 10;">
+
+                     <padding>
+                        <Insets bottom="15.0"
+                                left="15.0"
+                                right="15.0"
+                                top="15.0"/>
+                     </padding>
+
+                     <children>
+
+                        <Label style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 16px;
+                                              -fx-font-weight: bold;"
+                               text="Sales Overview – Last 7 Days"/>
+
+                        <BarChart fx:id="salesChart"
+                                  prefHeight="145.0"
+                                  prefWidth="407.0">
+
+                           <xAxis>
+                              <CategoryAxis side="BOTTOM"/>
+                           </xAxis>
+
+                           <yAxis>
+                              <NumberAxis side="LEFT"/>
+                           </yAxis>
+
+                        </BarChart>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Quick Alerts -->
+                  <VBox prefHeight="217.0"
+                        prefWidth="337.0"
+                        spacing="10.0"
+                        style="-fx-background-color: #FFFFFF;
+                                     -fx-background-radius: 10;">
+
+                     <padding>
+                        <Insets bottom="15.0"
+                                left="15.0"
+                                right="15.0"
+                                top="15.0"/>
+                     </padding>
+
+                     <children>
+
+                        <Label style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 16px;
+                                              -fx-font-weight: bold;"
+                               text="Quick Alerts"/>
+
+                        <Label fx:id="lowMaterialsAlertLabel"
+                               prefHeight="20.0"
+                               prefWidth="263.0"
+                               style="-fx-text-fill: #C95C63;
+                                              -fx-font-size: 14px;"
+                               text="3 raw-material are low in stock">
+
+                           <font>
+                              <Font size="13.0"/>
+                           </font>
+                        </Label>
+
+                        <Label fx:id="dueOrdersAlertLabel"
+                               prefHeight="20.0"
+                               prefWidth="238.0"
+                               style="-fx-text-fill: #D99A3D;
+                                              -fx-font-size: 14px;"
+                               text="2 orders are due today">
+
+                           <font>
+                              <Font size="13.0"/>
+                           </font>
+                        </Label>
+
+                        <Label fx:id="pendingAlertLabel"
+                               prefHeight="20.0"
+                               prefWidth="257.0"
+                               style="-fx-text-fill: #8A6675;
+                                              -fx-font-size: 14px;"
+                               text="5 orders are still pending">
+
+                           <font>
+                              <Font size="13.0"/>
+                           </font>
+                        </Label>
+
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+
+
+            <!-- Recent Orders and Top Selling -->
+            <HBox prefHeight="282.0"
+                  prefWidth="869.0"
+                  spacing="20.0">
+
+               <children>
+
+                  <!-- Recent Orders -->
+                  <VBox prefHeight="237.0"
+                        prefWidth="615.0"
+                        spacing="10.0"
+                        style="-fx-background-color: #FFFFFF;
+                                     -fx-background-radius: 10;">
+
+                     <padding>
+                        <Insets bottom="15.0"
+                                left="15.0"
+                                right="15.0"
+                                top="15.0"/>
+                     </padding>
+
+                     <children>
+
+                        <Label style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 16px;
+                                              -fx-font-weight: bold;"
+                               text="Recent Orders"/>
+
+                        <TableView fx:id="recentOrdersTable"
+                                   prefHeight="243.0"
+                                   prefWidth="504.0">
+
+                           <columns>
+
+                              <TableColumn fx:id="orderIdColumn"
+                                           prefWidth="75.0"
+                                           text="Order ID"/>
+
+                              <TableColumn fx:id="customerColumn"
+                                           prefWidth="80.0"
+                                           text="Customer"/>
+
+                              <TableColumn fx:id="dateColumn"
+                                           prefWidth="80.8"
+                                           text="Date"/>
+
+                              <TableColumn fx:id="statusColumn"
+                                           prefWidth="80.8"
+                                           text="Status"/>
+
+                              <TableColumn fx:id="totalColumn"
+                                           prefWidth="92.8"
+                                           text="Total"/>
+
+                           </columns>
+                        </TableView>
+
+                     </children>
+                  </VBox>
+
+
+                  <!-- Top Selling Products -->
+                  <VBox prefHeight="203.0"
+                        prefWidth="340.0"
+                        spacing="10.0"
+                        style="-fx-background-color: #FFFFFF;
+                                     -fx-background-radius: 10;">
+
+                     <padding>
+                        <Insets bottom="15.0"
+                                left="15.0"
+                                right="15.0"
+                                top="15.0"/>
+                     </padding>
+
+                     <children>
+
+                        <Label style="-fx-text-fill: #3E3037;
+                                              -fx-font-size: 16px;
+                                              -fx-font-weight: bold;"
+                               text="Top Selling Products"/>
+
+
+                        <HBox prefHeight="34.0"
+                              prefWidth="262.0">
+
+                           <children>
+
+                              <Label fx:id="topProduct1NameLabel"
+                                     prefHeight="20.0"
+                                     prefWidth="132.0"
+                                     style="-fx-font-size: 14px;"
+                                     text="Chocolate Cake">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                              <Label fx:id="topProduct1CountLabel"
+                                     text="26 sold">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                           </children>
+                        </HBox>
+
+
+                        <HBox prefHeight="34.0"
+                              prefWidth="262.0">
+
+                           <children>
+
+                              <Label fx:id="topProduct2NameLabel"
+                                     prefHeight="20.0"
+                                     prefWidth="132.0"
+                                     style="-fx-font-size: 14px;"
+                                     text="Rose Bouquet">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                              <Label fx:id="topProduct2CountLabel"
+                                     text="22 sold">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                           </children>
+                        </HBox>
+
+
+                        <HBox prefHeight="34.0"
+                              prefWidth="262.0">
+
+                           <children>
+
+                              <Label fx:id="topProduct3NameLabel"
+                                     prefHeight="20.0"
+                                     prefWidth="132.0"
+                                     style="-fx-font-size: 14px;"
+                                     text="Graduation Gift">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                              <Label fx:id="topProduct3CountLabel"
+                                     text="19 sold">
+
+                                 <HBox.margin>
+                                    <Insets bottom="5.0"
+                                            left="5.0"
+                                            right="5.0"
+                                            top="5.0"/>
+                                 </HBox.margin>
+                              </Label>
+
+                           </children>
+                        </HBox>
+
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+
+   </children>
+</AnchorPane>

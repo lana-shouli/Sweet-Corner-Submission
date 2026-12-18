@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="702"
+      prefWidth="1162"
+      spacing="18"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sweetcorner.controllers.PurchaseDetailsController"
+      stylesheets="@suppliers.css"
+      styleClass="page">
+
+    <padding>
+        <Insets top="24" bottom="24"
+                left="32" right="32"/>
+    </padding>
+
+    <!-- Header -->
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+
+            <Label text="Purchase Details"
+                   styleClass="page-title"/>
+
+            <Label text="View purchase information and received materials"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <Button text="Back to Purchases"
+                onAction="#goBack"
+                styleClass="purchase-back-button"/>
+
+        <Button text="Print"
+                onAction="#printPurchase"
+                styleClass="add-button"/>
+
+    </HBox>
+
+    <!-- Printable Content -->
+
+    <VBox fx:id="printArea"
+          spacing="18"
+          VBox.vgrow="ALWAYS">
+
+        <!-- Purchase Information -->
+
+        <VBox spacing="16"
+              styleClass="purchase-info-card">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Purchase Information"
+                           styleClass="section-title"/>
+                    <Label text="Supplier, date and payment summary"
+                           styleClass="page-subtitle"/>
+                </VBox>
+                <Label text="PURCHASE"
+                       styleClass="purchase-type-badge"/>
+            </HBox>
+
+            <GridPane hgap="14" vgap="12">
+
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+
+                <VBox spacing="7"
+                      styleClass="purchase-detail-cell"
+                      GridPane.columnIndex="0">
+
+                    <Label text="Purchase ID"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="purchaseIdLabel"
+                           text="-"
+                           styleClass="purchase-detail-value"/>
+
+                </VBox>
+
+                <VBox spacing="7"
+                      styleClass="purchase-detail-cell"
+                      GridPane.columnIndex="1">
+
+                    <Label text="Supplier"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="supplierLabel"
+                           text="-"
+                           styleClass="purchase-detail-value"/>
+
+                </VBox>
+
+                <VBox spacing="7"
+                      styleClass="purchase-detail-cell"
+                      GridPane.columnIndex="2">
+
+                    <Label text="Purchase Date"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="dateLabel"
+                           text="-"
+                           styleClass="purchase-detail-value"/>
+
+                </VBox>
+
+                <VBox spacing="7"
+                      styleClass="purchase-detail-cell"
+                      GridPane.columnIndex="3">
+
+                    <Label text="Payment Method"
+                           styleClass="page-subtitle"/>
+
+                    <Label fx:id="paymentLabel"
+                           text="-"
+                           styleClass="purchase-detail-value"/>
+
+                </VBox>
+
+            </GridPane>
+
+        </VBox>
+
+        <!-- Materials Table -->
+
+        <VBox spacing="12"
+              styleClass="purchase-materials-card"
+              VBox.vgrow="ALWAYS">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Purchased Materials"
+                           styleClass="section-title"/>
+                    <Label text="Quantities and unit costs recorded at purchase time"
+                           styleClass="page-subtitle"/>
+                </VBox>
+                <Label text="MATERIALS"
+                       styleClass="purchase-type-badge"/>
+            </HBox>
+
+            <TableView fx:id="materialsTable"
+                       styleClass="supplier-table"
+                       fixedCellSize="46"
+                       VBox.vgrow="ALWAYS">
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <columns>
+
+                    <TableColumn fx:id="materialIdColumn"
+                                 text="Material ID"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="materialNameColumn"
+                                 text="Material Name"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="unitColumn"
+                                 text="Unit"
+                                 prefWidth="80"/>
+
+                    <TableColumn fx:id="quantityColumn"
+                                 text="Quantity"
+                                 prefWidth="110"/>
+
+                    <TableColumn fx:id="unitCostColumn"
+                                 text="Unit Cost (NIS)"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="totalColumn"
+                                 text="Total (NIS)"
+                                 prefWidth="130"/>
+
+                </columns>
+
+                <placeholder>
+                    <Label text="No materials found"/>
+                </placeholder>
+
+            </TableView>
+
+        </VBox>
+
+        <!-- Total -->
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="12"
+              styleClass="purchase-total-card">
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="TOTAL PURCHASE COST"
+                       styleClass="purchase-total-caption"/>
+                <Label text="Final amount recorded for this purchase"
+                       styleClass="purchase-total-note"/>
+            </VBox>
+
+            <Label fx:id="totalCostLabel"
+                   text="0.00 NIS"
+                   styleClass="purchase-total-value"/>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>

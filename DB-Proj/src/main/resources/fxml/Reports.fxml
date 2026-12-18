@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane fx:id="reportPage" prefHeight="702"
+            prefWidth="1162"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sweetcorner.controllers.ReportsController"
+            stylesheets="@suppliers.css"
+            styleClass="page">
+
+    <children>
+
+        <!-- SIDEBAR -->
+
+        <VBox alignment="TOP_CENTER"
+              prefWidth="230"
+              spacing="8"
+              styleClass="sidebar"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0">
+
+            <padding>
+                <Insets top="20" bottom="20"
+                        left="20" right="20"/>
+            </padding>
+
+            <ImageView fitHeight="105"
+                       fitWidth="140"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@../images/logofinal.png"/>
+                </image>
+                <VBox.margin>
+                    <Insets bottom="15"/>
+                </VBox.margin>
+            </ImageView>
+
+            <Button text="Dashboard"
+                    onAction="#openDashboard"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/dashboard.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Orders"
+                    onAction="#openOrders"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/orders.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Customers"
+                    onAction="#openCustomers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/customers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Products"
+                    onAction="#openProducts"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/products.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Employees"
+                    onAction="#openEmployees"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/employees.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Suppliers"
+                    onAction="#openSuppliers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Raw Material"
+                    onAction="#openRawMaterials"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/raw_material.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Purchases"
+                    onAction="#openPurchases"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/suppliers.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Reports"
+                    onAction="#openReports"
+                    maxWidth="Infinity"
+                    styleClass="nav-button,nav-active">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/reports.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Profile"
+                    onAction="#openProfile"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/profile.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Region prefHeight="1.0" minHeight="1.0" maxHeight="1.0"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: rgba(255,255,255,0.8); -fx-background-radius: 1;">
+                <VBox.margin><Insets top="8.0" bottom="2.0"/></VBox.margin>
+            </Region>
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    maxWidth="Infinity"
+                    styleClass="nav-button">
+                <graphic>
+                    <ImageView fitWidth="22" fitHeight="22">
+                        <image>
+                            <Image url="@../images/sidebar-icons/logout.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+        </VBox>
+
+        <!-- Reports workspace -->
+        <VBox spacing="18" styleClass="report-workspace" stylesheets="@reports.css"
+              AnchorPane.leftAnchor="230" AnchorPane.rightAnchor="0"
+              AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+            <padding><Insets top="34" bottom="28" left="34" right="34"/></padding>
+            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="report-hero">
+                <Region prefWidth="5" minWidth="5" prefHeight="58" styleClass="report-accent"/>
+                <VBox spacing="3">
+                    <Label text="Reports" styleClass="report-heading"/>
+                    <Label text="Select a report to prepare for printing." styleClass="report-muted"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="12">
+                <Label text="Choose a report" styleClass="report-section-heading"/>
+                <fx:define><ToggleGroup fx:id="reportChoices"/></fx:define>
+                <HBox spacing="14">
+                    <ToggleButton fx:id="salesOption" accessibleText="Sales Report" toggleGroup="$reportChoices"
+                                  selected="true" contentDisplay="GRAPHIC_ONLY" styleClass="report-tile"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <VBox spacing="7" alignment="CENTER_LEFT">
+                                <StackPane styleClass="report-icon-badge"><SVGPath styleClass="report-icon" content="M2 20 H22 V22 H2 Z M4 17 V10 H8 V17 Z M10 17 V6 H14 V17 Z M16 17 V2 H20 V17 Z"/></StackPane>
+                                <Label text="Sales Report" styleClass="report-tile-title"/>
+                                <Label text="Completed sales by product" wrapText="true" styleClass="report-tile-description"/>
+                            </VBox>
+                        </graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="inventoryOption" accessibleText="Inventory Report" toggleGroup="$reportChoices"
+                                  contentDisplay="GRAPHIC_ONLY" styleClass="report-tile"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <VBox spacing="7" alignment="CENTER_LEFT">
+                                <StackPane styleClass="report-icon-badge"><SVGPath styleClass="report-icon" content="M12 2 L22 7 V17 L12 22 L2 17 V7 Z M12 4.5 L5 8 L12 11.5 L19 8 Z M4 10 V16 L11 19.5 V13.5 Z M13 13.5 V19.5 L20 16 V10 Z" fillRule="EVEN_ODD"/></StackPane>
+                                <Label text="Inventory Report" styleClass="report-tile-title"/>
+                                <Label text="Current products and materials" wrapText="true" styleClass="report-tile-description"/>
+                            </VBox>
+                        </graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="purchasesOption" accessibleText="Purchases Report" toggleGroup="$reportChoices"
+                                  contentDisplay="GRAPHIC_ONLY" styleClass="report-tile"
+                                  maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <VBox spacing="7" alignment="CENTER_LEFT">
+                                <StackPane styleClass="report-icon-badge"><SVGPath styleClass="report-icon" content="M5 2 H19 V22 L16 20 L12 22 L8 20 L5 22 Z M8 7 V9 H16 V7 Z M8 12 V14 H16 V12 Z" fillRule="EVEN_ODD"/></StackPane>
+                                <Label text="Purchases Report" styleClass="report-tile-title"/>
+                                <Label text="Supplier purchases and costs" wrapText="true" styleClass="report-tile-description"/>
+                            </VBox>
+                        </graphic>
+                    </ToggleButton>
+                </HBox>
+                <HBox spacing="14">
+                    <ToggleButton fx:id="productionOption" accessibleText="Production Planning" toggleGroup="$reportChoices"
+                                  contentDisplay="GRAPHIC_ONLY" styleClass="report-tile" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <VBox spacing="7" alignment="CENTER_LEFT">
+                                <StackPane styleClass="report-icon-badge"><SVGPath styleClass="report-icon" content="M3 4 H21 V22 H3 Z M5 9 V20 H19 V9 Z M7 1 H9 V6 H7 Z M15 1 H17 V6 H15 Z M8 12 H11 V15 H8 Z M13 12 H16 V15 H13 Z" fillRule="EVEN_ODD"/></StackPane>
+                                <Label text="Production Planning" styleClass="report-tile-title"/>
+                                <Label text="Pending orders and material needs" wrapText="true" styleClass="report-tile-description"/>
+                            </VBox>
+                        </graphic>
+                    </ToggleButton>
+                    <ToggleButton fx:id="loyaltyOption" accessibleText="Customer Loyalty" toggleGroup="$reportChoices"
+                                  contentDisplay="GRAPHIC_ONLY" styleClass="report-tile" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <VBox spacing="7" alignment="CENTER_LEFT">
+                                <StackPane styleClass="report-icon-badge"><SVGPath styleClass="report-icon" content="M12 2 L15 8 L22 9 L17 14 L18 21 L12 17 L6 21 L7 14 L2 9 L9 8 Z"/></StackPane>
+                                <Label text="Customer Loyalty" styleClass="report-tile-title"/>
+                                <Label text="Completed orders and discount status" wrapText="true" styleClass="report-tile-description"/>
+                            </VBox>
+                        </graphic>
+                    </ToggleButton>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="14" styleClass="report-settings">
+                <Label text="Print settings" styleClass="report-section-heading"/>
+                <Label fx:id="reportNote" wrapText="true" styleClass="report-muted"/>
+                <HBox spacing="14" alignment="BOTTOM_LEFT">
+                    <VBox spacing="6">
+                        <Label text="From date" styleClass="report-field-label"/>
+                        <DatePicker fx:id="fromDatePicker" prefWidth="175" styleClass="report-date"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="To date" styleClass="report-field-label"/>
+                        <DatePicker fx:id="toDatePicker" prefWidth="175" styleClass="report-date"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Print as PDF" onAction="#saveReportAsPdf" styleClass="report-pdf">
+                        <graphic><SVGPath content="M4 2 H15 L21 8 V22 H4 Z M14 3 V9 H20 Z M7 14 H18 V16 H7 Z M7 18 H16 V20 H7 Z" fillRule="EVEN_ODD" style="-fx-fill: #851238;"/></graphic>
+                    </Button>
+                    <Button text="Print Report" onAction="#printReport" styleClass="report-print">
+                        <graphic><SVGPath content="M6 2 H18 V7 H6 Z M4 8 H20 V17 H18 V13 H6 V17 H4 Z M7 15 H17 V22 H7 Z" style="-fx-fill: white;"/></graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

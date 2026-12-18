@@ -1,0 +1,138 @@
+.report-workspace {
+    -fx-background-color: linear-gradient(to bottom right, #FFF8F5, #F8EEF5 65%, #F5EAF2);
+}
+.report-hero {
+    -fx-background-color: linear-gradient(to right, #80103C, #A52F60 58%, #C45A87);
+    -fx-background-radius: 16;
+    -fx-padding: 18 20;
+}
+.report-accent {
+    -fx-background-color: #FFD4A9;
+    -fx-background-radius: 4;
+    -fx-pref-height: 46;
+    -fx-max-height: 46;
+}
+.report-heading {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.report-hero .report-muted {
+    -fx-text-fill: #FFE4EE;
+}
+.report-muted, .report-tile-description {
+    -fx-text-fill: #705565;
+    -fx-font-size: 14px;
+}
+.report-section-heading {
+    -fx-text-fill: #62243E;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.report-tile {
+    -fx-background-color: #FBE5EE;
+    -fx-background-radius: 14;
+    -fx-border-color: #F0C9D9;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 12 15;
+    -fx-alignment: CENTER_LEFT;
+    -fx-pref-height: 125;
+    -fx-cursor: hand;
+}
+.report-tile:hover {
+    -fx-effect: dropshadow(gaussian, rgba(96,36,62,0.18), 9, 0, 0, 2);
+}
+.report-tile:focused {
+    -fx-effect: dropshadow(gaussian, rgba(96,36,62,0.22), 9, 0, 0, 1);
+}
+.report-icon {
+    -fx-fill: #A84269;
+}
+.report-icon-badge {
+    -fx-background-color: #F3CADA;
+    -fx-background-radius: 12;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+.report-tile-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #482937;
+}
+.report-tile-description {
+    -fx-font-size: 12px;
+}
+.report-settings {
+    -fx-background-color: linear-gradient(to right, #FFF2F7, #FBE7F0);
+    -fx-background-radius: 14;
+    -fx-border-color: #E9C6D3;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 22;
+}
+.report-field-label {
+    -fx-text-fill: #684451;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.report-date {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #E7CCD7;
+    -fx-border-radius: 8;
+    -fx-pref-height: 40;
+}
+.report-print {
+    -fx-background-color: linear-gradient(to right, #9C2455, #C34E7E);
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 22;
+    -fx-pref-height: 42;
+    -fx-graphic-text-gap: 9;
+    -fx-cursor: hand;
+}
+.report-print:hover {
+    -fx-background-color: #92224E;
+}
+
+.report-tile {
+    -fx-background-color: #FBE5EE;
+    -fx-border-color: #F0C9D9;
+}
+.report-tile:hover {
+    -fx-background-color: #F8DCE8;
+    -fx-border-color: #D88EAC;
+}
+.report-tile:selected {
+    -fx-background-color: #F7D8E6;
+    -fx-border-color: #B83D6C;
+    -fx-border-width: 2;
+}
+.report-tile .report-tile-title {
+    -fx-text-fill: #851238;
+}
+.report-tile:selected .report-icon-badge {
+    -fx-background-color: #ECB5CD;
+}
+.report-tile .report-icon {
+    -fx-fill: #A84269;
+}
+.report-pdf {
+    -fx-background-color: #FBE5EE;
+    -fx-background-radius: 9;
+    -fx-border-color: #D999B2;
+    -fx-border-radius: 9;
+    -fx-text-fill: #851238;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16;
+    -fx-pref-height: 42;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+.report-pdf:hover { -fx-background-color: #F4CADA; }
