@@ -36,15 +36,8 @@ Open PowerShell in `DB-Proj` and initialize the database.
 .\run.ps1
 ```
 
-Enter the local PostgreSQL password when prompted. The initialization script
-stops if `Sweet_Corner` already exists. See `DB-Proj/README.md` for manual
-setup and macOS/Linux instructions.
+Enter the local PostgreSQL password when prompted. The initialization script stops if `Sweet_Corner` already exists. See `DB-Proj/README.md` for manual setup and macOS/Linux instructions.
 
 ## Database and diagrams
 
-`DB-Proj/database/Sweet_Corner.sql` contains the final schema and data.
-The editable draw.io diagrams are in `Diagrams`.
-
-## Backup archives
-
-The two ZIP files are optional backups of the same submission. To use them, extract both into the same folder. The individual project files are available above for browsing and downloading.
+`DB-Proj/database/Sweet_Corner.sql` contains the final schema and data. The editable draw.io diagrams are in `Diagrams`.
