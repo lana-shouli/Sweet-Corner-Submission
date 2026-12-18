@@ -52,17 +52,6 @@
                     top="24.0"/>
          </padding>
 
-         <ImageView fitHeight="105"
-                    fitWidth="140"
-                    preserveRatio="true">
-            <image>
-               <Image url="@../images/logofinal.png"/>
-            </image>
-            <VBox.margin>
-               <Insets bottom="15"/>
-            </VBox.margin>
-         </ImageView>
-
             <!-- Logo -->
             <ImageView fx:id="sidebarLogo" fitHeight="105.0" fitWidth="190.0" preserveRatio="true">
                <image><Image url="@../images/logofinal.png"/></image>

@@ -150,7 +150,7 @@
             <!-- Purchases -->
 
             <Button text="Purchases"
-                    onAction="#openPurchases"
+                    onAction="#navigateSidebar"
                     maxWidth="Infinity"
                     styleClass="nav-button">
 
