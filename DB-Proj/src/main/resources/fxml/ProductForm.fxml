@@ -241,10 +241,11 @@
                           GridPane.columnIndex="0"
                           GridPane.rowIndex="0">
 
-                        <Label text="Product ID *"/>
+                        <Label text="Product ID"/>
 
                         <TextField fx:id="idField"
-                                   promptText="Enter ID"
+                                   editable="false"
+                                   focusTraversable="false"
                                    styleClass="search-field"/>
 
                     </VBox>

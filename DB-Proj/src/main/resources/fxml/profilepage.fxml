@@ -28,12 +28,11 @@
             style="-fx-background-color: #FAF8F9;"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.sweetcorner.controllers.ProfileController"
-            stylesheets="@suppliers.css">
+            fx:controller="com.sweetcorner.controllers.ProfileController">
 
    <children>
 
-      <!-- SIDEBAR -->
+      <!-- ================= SIDEBAR ================= -->
 
       <VBox fx:id="sidebarContainer" alignment="TOP_CENTER"
             layoutY="-1.0"
@@ -51,6 +50,8 @@
                     right="18.0"
                     top="24.0"/>
          </padding>
+
+         <children>
 
             <!-- Logo -->
             <ImageView fx:id="sidebarLogo" fitHeight="105.0" fitWidth="190.0" preserveRatio="true">
@@ -224,7 +225,9 @@
                <cursor><Cursor fx:constant="HAND"/></cursor>
             </Button>
 
+         </children>
       </VBox>
+
 
       <!-- ================= PROFILE PAGE ================= -->
 

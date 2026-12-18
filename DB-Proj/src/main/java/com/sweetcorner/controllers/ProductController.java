@@ -2,9 +2,7 @@ package com.sweetcorner.controllers;
 
 import com.sweetcorner.DatabaseConnection;
 import com.sweetcorner.models.Product;
-import com.sweetcorner.NavigationManager;
-import javafx.event.ActionEvent;
-import javafx.scene.Node;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 
@@ -633,67 +631,49 @@ public class ProductController {
 
     @FXML
     private void openDashboard() {
-        NavigationManager.navigate(productTable,
-                "dashboard.fxml", "Dashboard");
-    }
-
-    @FXML
-    private void openOrders() {
-        NavigationManager.navigate(productTable,
-                "orders.fxml", "Orders");
+        navigateTo("/fxml/dashboard.fxml", "Dashboard");
     }
 
     @FXML
     private void openCustomers() {
-        NavigationManager.navigate(productTable,
-                "Customers.fxml", "Customers");
-    }
-
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(productTable,
-                "Products.fxml", "Products");
+        navigateTo("/fxml/Customers.fxml", "Customers");
     }
 
     @FXML
     private void openEmployees() {
-        NavigationManager.navigate(productTable,
-                "Employees.fxml", "Employees");
+        navigateTo("/fxml/Employees.fxml", "Employees");
     }
 
     @FXML
     private void openSuppliers() {
-        NavigationManager.navigate(productTable,
-                "Suppliers.fxml", "Suppliers");
+        navigateTo("/fxml/Suppliers.fxml", "Suppliers");
     }
 
-    @FXML
-    private void openRawMaterials() {
-        NavigationManager.navigate(productTable,
-                "RawMaterials.fxml", "Raw Materials");
-    }
+    private void navigateTo(String path, String title) {
 
-    @FXML
-    private void openPurchases() {
-        NavigationManager.navigate(productTable,
-                "Purchases.fxml", "Purchases");
-    }
+        try {
 
-    @FXML
-    private void openReports() {
-        NavigationManager.navigate(productTable,
-                "Reports.fxml", "Reports");
-    }
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(path)
+            );
 
-    @FXML
-    private void openProfile() {
-        NavigationManager.navigate(productTable,
-                "profilepage.fxml", "My Profile");
-    }
+            Scene scene = new Scene(loader.load());
 
-    @FXML
-    private void logout() {
-        NavigationManager.logout(productTable);
+            Stage stage = (Stage) productTable
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - " + title);
+
+            stage.show();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            showWarning("Failed to open " + title);
+        }
     }
     private void openProductForm(Product product) {
 

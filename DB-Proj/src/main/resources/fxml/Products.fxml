@@ -145,23 +145,6 @@
                 </graphic>
             </Button>
 
-            <!-- Purchases -->
-
-            <Button text="Purchases"
-                    onAction="#openPurchases"
-                    maxWidth="Infinity"
-                    styleClass="nav-button">
-
-                <graphic>
-                    <ImageView fitWidth="22" fitHeight="22"
-                               preserveRatio="true">
-                        <image>
-                            <Image url="@../images/sidebar-icons/suppliers.png"/>
-                        </image>
-                    </ImageView>
-                </graphic>
-
-            </Button>
             <!-- Reports -->
 
                         <Button onAction="#navigateSidebar" text="Purchases"

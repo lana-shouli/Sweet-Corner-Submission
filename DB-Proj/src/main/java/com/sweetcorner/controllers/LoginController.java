@@ -1,6 +1,6 @@
 
 package com.sweetcorner.controllers;
-import com.sweetcorner.Session;
+
 import com.sweetcorner.DatabaseConnection;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -81,7 +81,6 @@ public class LoginController {
                     String lastName = result.getString("last_name");
 
                     if ("Manager".equals(role)) {
-                        Session.start(employeeId, firstName, lastName, role);
 
                         openManagerDashboard(
                                 employeeId,
@@ -121,7 +120,7 @@ public class LoginController {
                     "Could not connect to the database: " + e.getMessage());
 
         } catch (Exception e) {
-            Session.clear();
+
             e.printStackTrace();
 
             Throwable rootCause = e;

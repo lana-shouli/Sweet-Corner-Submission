@@ -1,9 +1,10 @@
 package com.sweetcorner.controllers;
 
 import com.sweetcorner.DatabaseConnection;
+import com.sweetcorner.AutomaticIds;
 import com.sweetcorner.ProductImageStore;
 import com.sweetcorner.models.Product;
-import com.sweetcorner.NavigationManager;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -94,6 +95,10 @@ public class ProductFormController {
 
     @FXML
     public void initialize() {
+
+        idField.setText("Automatically assigned");
+        idField.setEditable(false);
+        idField.setFocusTraversable(false);
 
         sizeCombo.getItems().addAll(
                 "Small", "Medium", "Large"
@@ -654,16 +659,11 @@ public class ProductFormController {
 
         try {
 
-            productId = Integer.parseInt(
-                    idField.getText().trim()
-            );
-
             price = new BigDecimal(
                     priceField.getText().trim()
             );
 
-            if (productId <= 0
-                    || price.signum() <= 0
+            if (price.signum() <= 0
                     || price.scale() > 2
                     || price.compareTo(
                     new BigDecimal("99999999.99")
@@ -675,7 +675,7 @@ public class ProductFormController {
         } catch (NumberFormatException e) {
 
             showWarning(
-                    "Enter a valid product ID and positive price."
+                    "Enter a valid positive price."
             );
 
             return;
@@ -691,11 +691,15 @@ public class ProductFormController {
 
                 if (editingProduct == null) {
 
+                    productId = AutomaticIds.nextProductId(conn);
+
                     insertProduct(
                             conn, productId, name, size, price
                     );
 
                 } else {
+
+                    productId = editingProduct.getProductId();
 
                     updateProduct(
                             conn, productId, name, size, price
@@ -1117,51 +1121,66 @@ public class ProductFormController {
     // Navigation
 
     @FXML
-    private void openDashboard() {
-        NavigationManager.navigate(ingredientsTable,
-                "dashboard.fxml", "Dashboard");
+    private void openProducts() {
+
+        navigateTo("/fxml/Products.fxml", "Products");
     }
 
     @FXML
-    private void openOrders() {
-        NavigationManager.navigate(ingredientsTable,
-                "orders.fxml", "Orders");
+    private void openDashboard() {
+
+        navigateTo("/fxml/dashboard.fxml", "Dashboard");
     }
 
     @FXML
     private void openCustomers() {
-        NavigationManager.navigate(ingredientsTable,
-                "Customers.fxml", "Customers");
-    }
 
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(ingredientsTable,
-                "Products.fxml", "Products");
+        navigateTo("/fxml/Customers.fxml", "Customers");
     }
 
     @FXML
     private void openEmployees() {
-        NavigationManager.navigate(ingredientsTable,
-                "Employees.fxml", "Employees");
+
+        navigateTo("/fxml/Employees.fxml", "Employees");
     }
 
     @FXML
     private void openSuppliers() {
-        NavigationManager.navigate(ingredientsTable,
-                "Suppliers.fxml", "Suppliers");
+
+        navigateTo("/fxml/Suppliers.fxml", "Suppliers");
     }
 
     @FXML
     private void openRawMaterials() {
-        NavigationManager.navigate(ingredientsTable,
-                "RawMaterials.fxml", "Raw Materials");
+
+        navigateTo("/fxml/RawMaterials.fxml", "Raw Materials");
     }
 
-    @FXML
-    private void openPurchases() {
-        NavigationManager.navigate(ingredientsTable,
-                "Purchases.fxml", "Purchases");
+    private void navigateTo(String path, String title) {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(path)
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) ingredientsTable
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - " + title);
+
+            stage.show();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            showWarning("Failed to open " + title);
+        }
     }
     @FXML
     private void navigateSidebar(javafx.event.ActionEvent event) {

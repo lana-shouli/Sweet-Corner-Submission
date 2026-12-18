@@ -38,7 +38,7 @@
             prefHeight="700.0"
             prefWidth="230.0"
             spacing="8.0"
-            styleClass="sidebar"
+            style="-fx-background-color: #D2A7A8;"
             AnchorPane.bottomAnchor="1.0"
             AnchorPane.leftAnchor="0.0"
             AnchorPane.topAnchor="-1.0">
@@ -73,6 +73,8 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
+                    prefWidth="190.0"
                     styleClass="nav-button,nav-active">
 
                <graphic>
@@ -96,6 +98,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -119,6 +122,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -142,6 +146,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -165,6 +170,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -188,6 +194,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -211,6 +218,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -226,22 +234,6 @@
                <cursor>
                   <Cursor fx:constant="HAND"/>
                </cursor>
-            </Button>
-
-            <Button text="Purchases"
-                    onAction="#openPurchases"
-                    maxWidth="Infinity"
-                    styleClass="nav-button">
-
-               <graphic>
-                  <ImageView fitWidth="22" fitHeight="22"
-                             preserveRatio="true">
-                     <image>
-                        <Image url="@../images/sidebar-icons/suppliers.png"/>
-                     </image>
-                  </ImageView>
-               </graphic>
-
             </Button>
 
 
@@ -263,6 +255,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>
@@ -314,6 +307,7 @@
                     alignment="CENTER_LEFT"
                     graphicTextGap="14.0"
                     maxWidth="1.7976931348623157E308"
+                    prefHeight="42.0"
                     styleClass="nav-button">
 
                <graphic>

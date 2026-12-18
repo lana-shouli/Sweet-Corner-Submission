@@ -21,9 +21,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
-import com.sweetcorner.NavigationManager;
-import javafx.event.ActionEvent;
-import javafx.scene.Node;
+
 public class SupplierController {
 
     @FXML
@@ -534,70 +532,52 @@ public class SupplierController {
             }
         }
     }
-    // Navigation
-
     @FXML
     private void openDashboard() {
-        NavigationManager.navigate(supplierTable,
-                "dashboard.fxml", "Dashboard");
-    }
 
-    @FXML
-    private void openOrders() {
-        NavigationManager.navigate(supplierTable,
-                "orders.fxml", "Orders");
-    }
+        try {
 
-    @FXML
-    private void openCustomers() {
-        NavigationManager.navigate(supplierTable,
-                "Customers.fxml", "Customers");
-    }
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/dashboard.fxml")
+            );
 
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(supplierTable,
-                "Products.fxml", "Products");
-    }
+            Scene scene = new Scene(loader.load());
 
+            Stage stage = (Stage) supplierTable
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - Dashboard");
+            stage.show();
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+            showWarning("Failed to open Dashboard.");
+        }
+    }
     @FXML
     private void openEmployees() {
-        NavigationManager.navigate(supplierTable,
-                "Employees.fxml", "Employees");
-    }
 
-    @FXML
-    private void openSuppliers() {
-        NavigationManager.navigate(supplierTable,
-                "Suppliers.fxml", "Suppliers");
-    }
+        try {
 
-    @FXML
-    private void openRawMaterials() {
-        NavigationManager.navigate(supplierTable,
-                "RawMaterials.fxml", "Raw Materials");
-    }
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Employees.fxml")
+            );
 
-    @FXML
-    private void openPurchases() {
-        NavigationManager.navigate(supplierTable,
-                "Purchases.fxml", "Purchases");
-    }
+            Scene scene = new Scene(loader.load());
 
-    @FXML
-    private void openReports() {
-        NavigationManager.navigate(supplierTable,
-                "Reports.fxml", "Reports");
-    }
+            Stage stage = (Stage) supplierTable
+                    .getScene().getWindow();
 
-    @FXML
-    private void openProfile() {
-        NavigationManager.navigate(supplierTable,
-                "profilepage.fxml", "My Profile");
-    }
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - Employees");
+            stage.show();
 
-    @FXML
-    private void logout() {
-        NavigationManager.logout(supplierTable);
+        } catch (IOException e) {
+
+            e.printStackTrace();
+            showWarning("Failed to open Employees.");
+        }
     }
-}
+    }

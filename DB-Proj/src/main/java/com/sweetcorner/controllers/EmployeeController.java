@@ -16,9 +16,7 @@ import javafx.geometry.Pos;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import com.sweetcorner.NavigationManager;
-import javafx.event.ActionEvent;
-import javafx.scene.Node;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -1129,48 +1127,36 @@ public class EmployeeController {
         alert.setContentText(message);
         return alert.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
-    // Navigation
-
     @FXML
     private void openDashboard() {
-        NavigationManager.navigate(employeeTable,
-                "dashboard.fxml", "Dashboard");
-    }
-
-    @FXML
-    private void openOrders() {
-        NavigationManager.navigate(employeeTable,
-                "orders.fxml", "Orders");
-    }
-
-    @FXML
-    private void openCustomers() {
-        NavigationManager.navigate(employeeTable,
-                "Customers.fxml", "Customers");
-    }
-
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(employeeTable,
-                "Products.fxml", "Products");
-    }
-
-    @FXML
-    private void openEmployees() {
-        NavigationManager.navigate(employeeTable,
-                "Employees.fxml", "Employees");
+        navigateTo("/fxml/dashboard.fxml", "Dashboard");
     }
 
     @FXML
     private void openSuppliers() {
-        NavigationManager.navigate(employeeTable,
-                "Suppliers.fxml", "Suppliers");
+        navigateTo("/fxml/Suppliers.fxml", "Suppliers");
     }
 
-    @FXML
-    private void openRawMaterials() {
-        NavigationManager.navigate(employeeTable,
-                "RawMaterials.fxml", "Raw Materials");
+    private void navigateTo(String fxmlPath, String title) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(fxmlPath)
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) employeeTable
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - " + title);
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            showWarning("Failed to open " + title);
+        }
     }
     @FXML
     private void navigateSidebar(javafx.event.ActionEvent event) {

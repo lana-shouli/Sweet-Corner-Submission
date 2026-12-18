@@ -2,8 +2,7 @@
 package com.sweetcorner.controllers;
 
 import com.sweetcorner.DatabaseConnection;
-import com.sweetcorner.NavigationManager;
-import com.sweetcorner.Session;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -397,12 +396,7 @@ public class ProfileController {
                 int updated = updatePS.executeUpdate();
 
                 if (updated > 0) {
-                    Session.start(
-                            employeeId,
-                            firstName,
-                            lastName,
-                            Session.getRole()
-                    );
+
                     editing = false;
                     setFieldsEditable(false);
                     configureCashierSidebar();
@@ -560,71 +554,5 @@ public class ProfileController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-    }
-    // Navigation
-
-    @FXML
-    private void openDashboard() {
-        NavigationManager.navigate(firstNameField,
-                "dashboard.fxml", "Dashboard");
-    }
-
-    @FXML
-    private void openOrders() {
-        NavigationManager.navigate(firstNameField,
-                "orders.fxml", "Orders");
-    }
-
-    @FXML
-    private void openCustomers() {
-        NavigationManager.navigate(firstNameField,
-                "Customers.fxml", "Customers");
-    }
-
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(firstNameField,
-                "Products.fxml", "Products");
-    }
-
-    @FXML
-    private void openEmployees() {
-        NavigationManager.navigate(firstNameField,
-                "Employees.fxml", "Employees");
-    }
-
-    @FXML
-    private void openSuppliers() {
-        NavigationManager.navigate(firstNameField,
-                "Suppliers.fxml", "Suppliers");
-    }
-
-    @FXML
-    private void openRawMaterials() {
-        NavigationManager.navigate(firstNameField,
-                "RawMaterials.fxml", "Raw Materials");
-    }
-
-    @FXML
-    private void openPurchases() {
-        NavigationManager.navigate(firstNameField,
-                "Purchases.fxml", "Purchases");
-    }
-
-    @FXML
-    private void openReports() {
-        NavigationManager.navigate(firstNameField,
-                "Reports.fxml", "Reports");
-    }
-
-    @FXML
-    private void openProfile() {
-        NavigationManager.navigate(firstNameField,
-                "profilepage.fxml", "My Profile");
-    }
-
-    @FXML
-    private void logout() {
-        NavigationManager.logout(firstNameField);
     }
 }

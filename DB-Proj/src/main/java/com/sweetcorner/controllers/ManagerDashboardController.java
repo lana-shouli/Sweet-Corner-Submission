@@ -33,7 +33,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
-import com.sweetcorner.NavigationManager;
+
 public class ManagerDashboardController {
 
     // Logged-in Manager ID
@@ -887,71 +887,190 @@ public class ManagerDashboardController {
         }
     }
 
-    // Navigation
-
-    @FXML
-    private void openDashboard() {
-        NavigationManager.navigate(managerNameLabel,
-                "dashboard.fxml", "Dashboard");
-    }
-
-    @FXML
-    private void openOrders() {
-        NavigationManager.navigate(managerNameLabel,
-                "orders.fxml", "Orders");
-    }
-
-    @FXML
-    private void openCustomers() {
-        NavigationManager.navigate(managerNameLabel,
-                "Customers.fxml", "Customers");
-    }
-
-    @FXML
-    private void openProducts() {
-        NavigationManager.navigate(managerNameLabel,
-                "Products.fxml", "Products");
-    }
-
-    @FXML
-    private void openEmployees() {
-        NavigationManager.navigate(managerNameLabel,
-                "Employees.fxml", "Employees");
-    }
-
-    @FXML
-    private void openSuppliers() {
-        NavigationManager.navigate(managerNameLabel,
-                "Suppliers.fxml", "Suppliers");
-    }
-
-    @FXML
-    private void openRawMaterials() {
-        NavigationManager.navigate(managerNameLabel,
-                "RawMaterials.fxml", "Raw Materials");
-    }
-
-    @FXML
-    private void openPurchases() {
-        NavigationManager.navigate(managerNameLabel,
-                "Purchases.fxml", "Purchases");
-    }
-
-    @FXML
-    private void openReports() {
-        NavigationManager.navigate(managerNameLabel,
-                "Reports.fxml", "Reports");
-    }
-
+    // Open Profile Page
     @FXML
     private void openProfile() {
-        NavigationManager.navigate(managerNameLabel,
-                "profilepage.fxml", "My Profile");
-    }
 
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/profilepage.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            ProfileController controller = loader.getController();
+            controller.setEmployeeId(managerId);
+
+            Stage stage = (Stage) managerNameLabel.getScene().getWindow();
+
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - My Profile");
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+            System.out.println("Could not open profile page.");
+        }
+    }
+    // Open Suppliers Page
     @FXML
-    private void logout() {
-        NavigationManager.logout(managerNameLabel);
+
+    private void openSuppliers() {
+
+        System.out.println("Suppliers button clicked");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Suppliers.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel.getScene().getWindow();
+
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - Suppliers");
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Could not open suppliers page.");
+        }
+    }
+    @FXML
+    private void openEmployees() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Employees.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+            stage.setTitle("Sweet Corner - Employees");
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            System.out.println("Could not open employees page.");
+        }
+    }
+    @FXML
+    private void openCustomers() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Customers.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - Customers");
+
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            System.out.println("Could not open customers page.");
+        }
+    }
+    @FXML
+    private void openProducts() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Products.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - Products");
+
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            System.out.println("Could not open products page.");
+        }
+    }
+    @FXML
+    private void openRawMaterials() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/RawMaterials.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - Raw Materials");
+
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            System.out.println("Could not open raw materials page.");
+        }
+    }
+    @FXML
+    private void openOrders() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/Orders.fxml")
+            );
+
+            Scene scene = new Scene(loader.load());
+
+            Stage stage = (Stage) managerNameLabel
+                    .getScene().getWindow();
+
+            stage.setScene(scene);
+
+            stage.setTitle("Sweet Corner - Orders");
+
+            stage.show();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            System.out.println("Could not open orders page.");
+        }
     }
     @FXML
     private void navigateSidebar(javafx.event.ActionEvent event) {
@@ -959,7 +1078,6 @@ public class ManagerDashboardController {
     }
 
 }
-
 
 
 

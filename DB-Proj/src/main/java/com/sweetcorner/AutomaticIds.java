@@ -13,6 +13,10 @@ public final class AutomaticIds {
         return nextId(connection, "employee", "employee_id");
     }
 
+    public static int nextProductId(Connection connection) throws SQLException {
+        return nextId(connection, "product", "product_id");
+    }
+
     public static int nextPurchaseId(Connection connection) throws SQLException {
         return nextId(connection, "purchase", "purchase_id");
     }
